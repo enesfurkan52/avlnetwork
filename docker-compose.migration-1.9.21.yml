@@ -1,0 +1,3 @@
+services:
+  migration:
+    image: avl-network-migration:1.9.21

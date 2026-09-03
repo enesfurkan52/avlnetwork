@@ -1,0 +1,11 @@
+[Unit]
+Description=Run AVL Network account-security retention daily
+
+[Timer]
+OnCalendar=*-*-* 00:30:00 UTC
+RandomizedDelaySec=20m
+Persistent=true
+Unit=avl-account-security-maintenance.service
+
+[Install]
+WantedBy=timers.target

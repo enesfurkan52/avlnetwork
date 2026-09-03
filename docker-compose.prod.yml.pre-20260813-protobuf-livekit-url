@@ -1,0 +1,489 @@
+name: ${COMPOSE_PROJECT_NAME:-avl-network-prod}
+
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "5"
+
+x-app-environment: &app-environment
+  POSTGRES_USER: ${POSTGRES_USER}
+  POSTGRES_DB: ${POSTGRES_DB}
+  AUTH_ISSUER: ${AUTH_ISSUER:-avl-network}
+  APP_URL: ${APP_URL}
+  MAIL_TRANSPORT: ${MAIL_TRANSPORT:-disabled}
+  RESEND_FROM_EMAIL: ${RESEND_FROM_EMAIL:-noreply@aviation-lounge.com}
+  AVL_WS_PUBLIC_URL: ${AVL_WS_PUBLIC_URL}
+  AVL_ALLOWED_ORIGINS: ${AVL_ALLOWED_ORIGINS}
+  OBJECT_STORAGE_ENDPOINT: ${OBJECT_STORAGE_ENDPOINT:-}
+  OBJECT_STORAGE_REGION: ${OBJECT_STORAGE_REGION:-}
+  OBJECT_STORAGE_BUCKET: ${OBJECT_STORAGE_BUCKET:-}
+  WEBAUTHN_RP_ID: ${WEBAUTHN_RP_ID:-aviation-lounge.com}
+  WEBAUTHN_ORIGIN: ${WEBAUTHN_ORIGIN:-https://aviation-lounge.com}
+  ACCOUNT_REVIEW_BREAK_GLASS_ENABLED: ${ACCOUNT_REVIEW_BREAK_GLASS_ENABLED:-false}
+  ACCOUNT_REVIEW_BREAK_GLASS_ADMIN_USER_ID: ${ACCOUNT_REVIEW_BREAK_GLASS_ADMIN_USER_ID:-}
+  SECURITY_AUDIT_BUCKET: ${SECURITY_AUDIT_BUCKET:-}
+  SECURITY_AUDIT_ENDPOINT: ${SECURITY_AUDIT_ENDPOINT:-}
+  SECURITY_AUDIT_REGION: ${SECURITY_AUDIT_REGION:-}
+  SECURITY_ALERTS_SNS_TOPIC_ARN: ${SECURITY_ALERTS_SNS_TOPIC_ARN:-}
+  VOICE_ENABLED: ${VOICE_ENABLED:-false}
+  VOICE_CONTROL_PUBLIC_URL: ${VOICE_CONTROL_PUBLIC_URL:-wss://api.aviation-lounge.com/voice-control}
+  LIVEKIT_PUBLIC_URL: ${LIVEKIT_PUBLIC_URL:-wss://voice.aviation-lounge.com}
+
+services:
+  postgres:
+    image: postgis/postgis:18-3.6-alpine@sha256:1c5a914ccde808bd9367ffe9413ba80c982a92a91e3f4fbaa9b916273d734ee9
+    restart: unless-stopped
+    mem_limit: 768m
+    pids_limit: 256
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
+      POSTGRES_INITDB_ARGS: --auth-host=scram-sha-256
+    secrets:
+      - postgres_password
+    volumes:
+      - postgres_data:/var/lib/postgresql
+    networks:
+      - backend
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB} -h 127.0.0.1",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+    stop_grace_period: 30s
+    security_opt:
+      - no-new-privileges:true
+    logging: *default-logging
+
+  redis:
+    image: redis:8.8.0-alpine@sha256:9d317178eceac8454a2284a9e6df2466b93c745529947f0cd42a0fa9609d7005
+    restart: unless-stopped
+    mem_limit: 256m
+    pids_limit: 128
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        umask 077
+        redis_password="$$(tr -d '\r\n' </run/secrets/redis_password)"
+        {
+          printf '%s\n' 'bind 0.0.0.0'
+          printf '%s\n' 'protected-mode yes'
+          printf '%s\n' 'appendonly yes'
+          printf '%s\n' 'appendfsync everysec'
+          printf '%s\n' 'maxmemory-policy noeviction'
+          printf 'requirepass %s\n' "$${redis_password}"
+        } >/tmp/redis.conf
+        exec docker-entrypoint.sh redis-server /tmp/redis.conf
+    secrets:
+      - redis_password
+    volumes:
+      - redis_data:/data
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=16m
+    networks:
+      - backend
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "REDISCLI_AUTH=$$(tr -d '\\r\\n' </run/secrets/redis_password) redis-cli ping | grep -q PONG",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+    stop_grace_period: 30s
+    security_opt:
+      - no-new-privileges:true
+    logging: *default-logging
+
+  app:
+    image: avl-network-app:1.9.62
+    build:
+      context: .
+      target: app
+      args:
+        NEXT_PUBLIC_API_BASE_URL: ${NEXT_PUBLIC_API_BASE_URL:-}
+        NEXT_PUBLIC_AVL_WS_URL: ${NEXT_PUBLIC_AVL_WS_URL}
+        NEXT_PUBLIC_EMAIL_FLOWS_ENABLED: ${NEXT_PUBLIC_EMAIL_FLOWS_ENABLED:-false}
+        NEXT_PUBLIC_RADAR_WEATHER_ENABLED: ${NEXT_PUBLIC_RADAR_WEATHER_ENABLED:-false}
+        NEXT_PUBLIC_PILOT_CLIENT_DOWNLOAD_URL: ${NEXT_PUBLIC_PILOT_CLIENT_DOWNLOAD_URL:-}
+        NEXT_PUBLIC_RADAR_SECTOR_DATA_BASE_URL: ${NEXT_PUBLIC_RADAR_SECTOR_DATA_BASE_URL:-/radar/sectors}
+        NEXT_PUBLIC_RADAR_ATC_SECTORS_ENABLED: ${NEXT_PUBLIC_RADAR_ATC_SECTORS_ENABLED:-false}
+    restart: unless-stopped
+    init: true
+    mem_limit: 1g
+    pids_limit: 256
+    environment:
+      <<: *app-environment
+      GEOIP_DATABASE_PATH: ${GEOIP_DATABASE_PATH:-/var/lib/avl-network/geoip/dbip-country-lite.mmdb}
+    secrets:
+      - postgres_password
+      - redis_password
+      - auth_access_token_secret
+      - auth_access_token_previous_secret
+      - auth_token_hash_secret
+      - network_ticket_hash_secret
+      - voice_ticket_hash_secret
+      - livekit_api_key
+      - livekit_api_secret
+      - account_risk_hmac_keys
+      - account_review_event_hmac_secret
+      - admin_totp_encryption_keys
+      - resend_api_key
+      - openweather_api_key
+      - object_storage_access_key_id
+      - object_storage_secret_access_key
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    volumes:
+      - app_cache:/app/.next/cache
+      - /var/lib/avl-network/geoip/dbip-country-lite.mmdb:/var/lib/avl-network/geoip/dbip-country-lite.mmdb:ro
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m
+    read_only: true
+    cap_drop:
+      - ALL
+    cap_add:
+      - KILL
+      - SETGID
+      - SETUID
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - edge
+      - backend
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:3000/').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))",
+        ]
+      interval: 15s
+      timeout: 5s
+      retries: 8
+      start_period: 30s
+    stop_grace_period: 30s
+    logging: *default-logging
+
+  voice-control:
+    image: avl-network-voice-control:1.0.2
+    build:
+      context: .
+      target: voice-control
+    restart: unless-stopped
+    init: true
+    mem_limit: 512m
+    pids_limit: 192
+    environment:
+      <<: *app-environment
+      NODE_OPTIONS: --max-old-space-size=384
+      VOICE_ENABLED: ${VOICE_ENABLED:-false}
+      VOICE_CONTROL_BIND_HOST: 0.0.0.0
+      VOICE_CONTROL_BIND_PORT: 3002
+      VOICE_CONTROL_PUBLIC_URL: ${VOICE_CONTROL_PUBLIC_URL:-wss://api.aviation-lounge.com/voice-control}
+      LIVEKIT_PUBLIC_URL: ${LIVEKIT_PUBLIC_URL:-wss://voice.aviation-lounge.com}
+      LIVEKIT_ROUTER_URL: ${LIVEKIT_ROUTER_URL:-ws://127.0.0.1:7880}
+      VOICE_ROUTER_GRPC_TARGET: ${VOICE_ROUTER_GRPC_TARGET:-52.57.79.249:7443}
+      VOICE_ROUTER_CA_PATH: /run/secrets/voice_router_ca
+      VOICE_ROUTER_CLIENT_CERT_PATH: /run/secrets/voice_control_client
+      VOICE_ROUTER_CLIENT_KEY_PATH: /run/secrets/voice_control_client_key
+      VOICE_ROUTER_SERVER_NAME: avl-voice-router
+    secrets:
+      - postgres_password
+      - redis_password
+      - auth_access_token_secret
+      - auth_access_token_previous_secret
+      - auth_token_hash_secret
+      - network_ticket_hash_secret
+      - voice_ticket_hash_secret
+      - livekit_api_key
+      - livekit_api_secret
+      - account_risk_hmac_keys
+      - account_review_event_hmac_secret
+      - admin_totp_encryption_keys
+      - resend_api_key
+      - object_storage_access_key_id
+      - object_storage_secret_access_key
+      - voice_router_ca
+      - voice_control_client
+      - voice_control_client_key
+    depends_on:
+      redis:
+        condition: service_healthy
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=32m
+    read_only: true
+    cap_drop:
+      - ALL
+    cap_add:
+      - KILL
+      - SETGID
+      - SETUID
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - edge
+      - backend
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:3002/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))",
+        ]
+      interval: 15s
+      timeout: 5s
+      retries: 8
+      start_period: 20s
+    stop_grace_period: 15s
+    logging: *default-logging
+
+  realtime:
+    image: avl-network-realtime:1.4.16
+    build:
+      context: .
+      target: realtime
+    restart: unless-stopped
+    init: true
+    mem_limit: 1g
+    pids_limit: 256
+    environment:
+      NODE_OPTIONS: ${AVL_REALTIME_NODE_OPTIONS:---max-old-space-size=768}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_DB: ${POSTGRES_DB}
+      AVL_WS_BIND_HOST: ${AVL_WS_BIND_HOST:-0.0.0.0}
+      AVL_WS_BIND_PORT: ${AVL_WS_BIND_PORT:-3001}
+      AVL_ALLOWED_ORIGINS: ${AVL_ALLOWED_ORIGINS}
+      AVL_REALTIME_UPLINK_INTERVAL_MS: ${AVL_REALTIME_UPLINK_INTERVAL_MS:-100}
+      AVL_REALTIME_NEAR_RADIUS_NM: ${AVL_REALTIME_NEAR_RADIUS_NM:-10}
+      AVL_REALTIME_MEDIUM_RADIUS_NM: ${AVL_REALTIME_MEDIUM_RADIUS_NM:-40}
+      AVL_REALTIME_FAR_RADIUS_NM: ${AVL_REALTIME_FAR_RADIUS_NM:-100}
+      AVL_REALTIME_NEAR_INTERVAL_MS: ${AVL_REALTIME_NEAR_INTERVAL_MS:-100}
+      AVL_REALTIME_MEDIUM_INTERVAL_MS: ${AVL_REALTIME_MEDIUM_INTERVAL_MS:-200}
+      AVL_REALTIME_FAR_INTERVAL_MS: ${AVL_REALTIME_FAR_INTERVAL_MS:-1000}
+      AVL_REALTIME_AOI_HYSTERESIS_NM: ${AVL_REALTIME_AOI_HYSTERESIS_NM:-2}
+      AVL_REALTIME_AIRCRAFT_TTL_SECONDS: ${AVL_REALTIME_AIRCRAFT_TTL_SECONDS:-30}
+      AVL_REALTIME_MAX_MESSAGES_PER_SECOND: ${AVL_REALTIME_MAX_MESSAGES_PER_SECOND:-30}
+      AVL_REALTIME_MAX_BUFFERED_BYTES: ${AVL_REALTIME_MAX_BUFFERED_BYTES:-524288}
+      AVL_REALTIME_MAX_BACKPRESSURE_MS: ${AVL_REALTIME_MAX_BACKPRESSURE_MS:-10000}
+      AVL_REALTIME_MAX_INBOUND_BACKLOG: ${AVL_REALTIME_MAX_INBOUND_BACKLOG:-8}
+      AVL_REALTIME_RECONNECT_GRACE_SECONDS: ${AVL_REALTIME_RECONNECT_GRACE_SECONDS:-600}
+    secrets:
+      - postgres_password
+      - redis_password
+      - network_ticket_hash_secret
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=32m
+    read_only: true
+    cap_drop:
+      - ALL
+    cap_add:
+      - KILL
+      - SETGID
+      - SETUID
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - edge
+      - backend
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "const n=require('node:net').connect(3001,'127.0.0.1',()=>{n.end();process.exit(0)});n.setTimeout(3000,()=>process.exit(1));n.on('error',()=>process.exit(1))",
+        ]
+      interval: 15s
+      timeout: 5s
+      retries: 8
+      start_period: 20s
+    stop_grace_period: 30s
+    logging: *default-logging
+
+  caddy:
+    image: caddy:2.11.4-alpine@sha256:5f5c8640aae01df9654968d946d8f1a56c497f1dd5c5cda4cf95ab7c14d58648
+    restart: unless-stopped
+    mem_limit: 256m
+    pids_limit: 128
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        export AVL_ORIGIN_VERIFY_SECRET="$$(tr -d '\r\n' </run/secrets/cloudfront_origin_verify)"
+        export AVL_ORIGIN_VERIFY_PREVIOUS_SECRET="$$(tr -d '\r\n' </run/secrets/cloudfront_origin_verify_previous)"
+        exec caddy run --config /etc/caddy/Caddyfile --adapter caddyfile
+    depends_on:
+      app:
+        condition: service_healthy
+      realtime:
+        condition: service_healthy
+    environment:
+      XDG_DATA_HOME: /data
+      XDG_CONFIG_HOME: /config
+      AVL_EDGE_GUARD_ENABLED: ${AVL_EDGE_GUARD_ENABLED:-false}
+      AVL_SITE_ORIGIN_ADDRESS: ${AVL_SITE_ORIGIN_ADDRESS:-http://127.0.0.1:9081}
+      AVL_API_ORIGIN_ADDRESS: ${AVL_API_ORIGIN_ADDRESS:-http://127.0.0.1:9082}
+    secrets:
+      - cloudfront_origin_verify
+      - cloudfront_origin_verify_previous
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - /var/www/avlpilot-test:/srv/avlpilot-test:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=32m
+    read_only: true
+    cap_drop:
+      - ALL
+    cap_add:
+      - NET_BIND_SERVICE
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - edge
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "wget",
+          "--quiet",
+          "--tries=1",
+          "--output-document=/dev/null",
+          "http://127.0.0.1:2019/config/admin/listen",
+        ]
+      interval: 15s
+      timeout: 5s
+      retries: 8
+      start_period: 15s
+    stop_grace_period: 30s
+    logging: *default-logging
+
+  migration:
+    image: avl-network-migration:1.9.62
+    build:
+      context: .
+      target: migration
+    profiles:
+      - tools
+    mem_limit: 1g
+    pids_limit: 256
+    environment:
+      <<: *app-environment
+      NODE_ENV: production
+    secrets:
+      - postgres_password
+      - redis_password
+      - auth_access_token_secret
+      - auth_access_token_previous_secret
+      - auth_token_hash_secret
+      - network_ticket_hash_secret
+      - account_risk_hmac_keys
+      - account_review_event_hmac_secret
+      - admin_totp_encryption_keys
+      - resend_api_key
+      - openweather_api_key
+      - object_storage_access_key_id
+      - object_storage_secret_access_key
+      - security_audit_access_key_id
+      - security_audit_secret_access_key
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - edge
+      - backend
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=32m
+    read_only: true
+    cap_drop:
+      - ALL
+    cap_add:
+      - SETGID
+      - SETUID
+    security_opt:
+      - no-new-privileges:true
+    logging: *default-logging
+
+secrets:
+  postgres_password:
+    file: ${AVL_SECRETS_DIR:-/etc/avl-network/secrets}/postgres_password
+  redis_password:
+    file: ${AVL_SECRETS_DIR:-/etc/avl-network/secrets}/redis_password
+  auth_access_token_secret:
+    file: ${AVL_SECRETS_DIR:-/etc/avl-network/secrets}/auth_access_token_secret
+  auth_access_token_previous_secret:
+    file: ${AVL_SECRETS_DIR:-/etc/avl-network/secrets}/auth_access_token_previous_secret
+  auth_token_hash_secret:
+    file: ${AVL_SECRETS_DIR:-/etc/avl-network/secrets}/auth_token_hash_secret
+  network_ticket_hash_secret:
+    file: ${AVL_SECRETS_DIR:-/etc/avl-network/secrets}/network_ticket_hash_secret
+  voice_ticket_hash_secret:
+    file: ${AVL_SECRETS_DIR:-/etc/avl-network/secrets}/voice_ticket_hash_secret
+  livekit_api_key:
+    file: ${AVL_SECRETS_DIR:-/etc/avl-network/secrets}/livekit_api_key
+  livekit_api_secret:
+    file: ${AVL_SECRETS_DIR:-/etc/avl-network/secrets}/livekit_api_secret
+  voice_router_ca:
+    file: ${AVL_VOICE_CERTS_DIR:-/etc/avl-network/voice-certs}/control-ca.pem
+  voice_control_client:
+    file: ${AVL_VOICE_CERTS_DIR:-/etc/avl-network/voice-certs}/voice-control.pem
+  voice_control_client_key:
+    file: ${AVL_VOICE_CERTS_DIR:-/etc/avl-network/voice-certs}/voice-control-key.pem
+  account_risk_hmac_keys:
+    file: ${AVL_SECRETS_DIR:-/etc/avl-network/secrets}/account_risk_hmac_keys
+  account_review_event_hmac_secret:
+    file: ${AVL_SECRETS_DIR:-/etc/avl-network/secrets}/account_review_event_hmac_secret
+  admin_totp_encryption_keys:
+    file: ${AVL_SECRETS_DIR:-/etc/avl-network/secrets}/admin_totp_encryption_keys
+  resend_api_key:
+    file: ${AVL_SECRETS_DIR:-/etc/avl-network/secrets}/resend_api_key
+  openweather_api_key:
+    file: ${AVL_SECRETS_DIR:-/etc/avl-network/secrets}/openweather_api_key
+  object_storage_access_key_id:
+    file: ${AVL_SECRETS_DIR:-/etc/avl-network/secrets}/object_storage_access_key_id
+  object_storage_secret_access_key:
+    file: ${AVL_SECRETS_DIR:-/etc/avl-network/secrets}/object_storage_secret_access_key
+  security_audit_access_key_id:
+    file: ${AVL_SECRETS_DIR:-/etc/avl-network/secrets}/security_audit_access_key_id
+  security_audit_secret_access_key:
+    file: ${AVL_SECRETS_DIR:-/etc/avl-network/secrets}/security_audit_secret_access_key
+  cloudfront_origin_verify:
+    file: ${AVL_SECRETS_DIR:-/etc/avl-network/secrets}/cloudfront_origin_verify
+  cloudfront_origin_verify_previous:
+    file: ${AVL_SECRETS_DIR:-/etc/avl-network/secrets}/cloudfront_origin_verify_previous
+
+volumes:
+  postgres_data:
+  redis_data:
+  app_cache:
+  caddy_data:
+  caddy_config:
+
+networks:
+  edge:
+  backend:
+    internal: true

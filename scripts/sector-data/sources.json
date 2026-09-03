@@ -1,0 +1,38 @@
+{
+  "sources": [
+    {
+      "id": "vatspy",
+      "adapter": "vatspy",
+      "name": "VATSpy Data Project",
+      "repository": "https://github.com/vatsimnetwork/vatspy-data-project.git",
+      "defaultBranch": "master",
+      "priority": 100,
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "commercialRedistribution": true
+    },
+    {
+      "id": "simaware",
+      "adapter": "simaware",
+      "name": "SimAware TRACON Project",
+      "repository": "https://github.com/vatsimnetwork/simaware-tracon-project.git",
+      "defaultBranch": "main",
+      "priority": 200,
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "commercialRedistribution": true
+    },
+    {
+      "id": "vatglasses",
+      "adapter": "vatglasses",
+      "name": "VATGlasses Data Project",
+      "repository": "https://github.com/lennycolton/vatglasses-data.git",
+      "defaultBranch": "main",
+      "priority": 300,
+      "license": "COMMERCIAL-PERMISSION",
+      "licenseUrl": "https://github.com/lennycolton/vatglasses-data/blob/main/LICENSE",
+      "commercialRedistribution": true,
+      "requiresPermissionReference": true
+    }
+  ]
+}

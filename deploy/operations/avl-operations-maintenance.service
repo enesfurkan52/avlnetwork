@@ -1,0 +1,16 @@
+[Unit]
+Description=AVL Network bounded metrics rollup and retention cleanup
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/ubuntu/avl-network
+ExecStart=/usr/bin/docker compose --env-file .env.production -f docker-compose.prod.yml --profile tools run --rm migration node --import tsx scripts/operations-maintenance.ts
+Nice=10
+IOSchedulingClass=idle
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/home/ubuntu/avl-network

@@ -1,0 +1,2102 @@
+{
+  "schemaVersion": 2,
+  "datasetVersion": "avl-nav-84cd1606a71af74f",
+  "generatedAt": "2026-07-18T12:41:31.202Z",
+  "sourceRevisions": {
+    "simaware": "8f85c10b1fefc572f00c992303b59953af8ec1ad",
+    "vatglasses": "d95c410f1c9102c8d766866fa2cfc124c517942e",
+    "vatspy": "2006fa917fe0f5d87fcbce5664ddc075b374cd1e"
+  },
+  "indexUrl": "index.d544ffd57369bb2b.json",
+  "navigationUrl": "navigation.bd43a9799364f8a0.json",
+  "chunks": [
+    {
+      "id": "simaware:SIM-A",
+      "sourceId": "simaware",
+      "region": "SIM-A",
+      "featureCount": 34,
+      "details": {
+        "high": "chunks/simaware-sim-a.high.e075c4b19ed869ad.json",
+        "medium": "chunks/simaware-sim-a.medium.815efbd085f020ff.json",
+        "low": "chunks/simaware-sim-a.low.736256227233ac21.json"
+      }
+    },
+    {
+      "id": "simaware:SIM-B",
+      "sourceId": "simaware",
+      "region": "SIM-B",
+      "featureCount": 16,
+      "details": {
+        "high": "chunks/simaware-sim-b.high.aa4c7818c56090bb.json",
+        "medium": "chunks/simaware-sim-b.medium.eb9231e0bcfed7fd.json",
+        "low": "chunks/simaware-sim-b.low.ce56ee027d4e4a34.json"
+      }
+    },
+    {
+      "id": "simaware:SIM-C",
+      "sourceId": "simaware",
+      "region": "SIM-C",
+      "featureCount": 41,
+      "details": {
+        "high": "chunks/simaware-sim-c.high.0e44801529dc4de4.json",
+        "medium": "chunks/simaware-sim-c.medium.c6b1bc1f851cb75e.json",
+        "low": "chunks/simaware-sim-c.low.1b1d4713d91e8cd7.json"
+      }
+    },
+    {
+      "id": "simaware:SIM-D",
+      "sourceId": "simaware",
+      "region": "SIM-D",
+      "featureCount": 24,
+      "details": {
+        "high": "chunks/simaware-sim-d.high.5967cb7b33d784d5.json",
+        "medium": "chunks/simaware-sim-d.medium.8e80b8b05b02a957.json",
+        "low": "chunks/simaware-sim-d.low.16e325be9da87a76.json"
+      }
+    },
+    {
+      "id": "simaware:SIM-E",
+      "sourceId": "simaware",
+      "region": "SIM-E",
+      "featureCount": 141,
+      "details": {
+        "high": "chunks/simaware-sim-e.high.72940c7c422ce093.json",
+        "medium": "chunks/simaware-sim-e.medium.4d102054ddb3a87e.json",
+        "low": "chunks/simaware-sim-e.low.53167f80976edad4.json"
+      }
+    },
+    {
+      "id": "simaware:SIM-F",
+      "sourceId": "simaware",
+      "region": "SIM-F",
+      "featureCount": 18,
+      "details": {
+        "high": "chunks/simaware-sim-f.high.3f170d99540dfa04.json",
+        "medium": "chunks/simaware-sim-f.medium.95bf875f2f770238.json",
+        "low": "chunks/simaware-sim-f.low.03a66302e120ca09.json"
+      }
+    },
+    {
+      "id": "simaware:SIM-G",
+      "sourceId": "simaware",
+      "region": "SIM-G",
+      "featureCount": 25,
+      "details": {
+        "high": "chunks/simaware-sim-g.high.ca1f60d56a8a1f4a.json",
+        "medium": "chunks/simaware-sim-g.medium.0c691e62cbb57520.json",
+        "low": "chunks/simaware-sim-g.low.880660a36ad69027.json"
+      }
+    },
+    {
+      "id": "simaware:SIM-H",
+      "sourceId": "simaware",
+      "region": "SIM-H",
+      "featureCount": 9,
+      "details": {
+        "high": "chunks/simaware-sim-h.high.ff4dfa0ed6787d7c.json",
+        "medium": "chunks/simaware-sim-h.medium.0a29cac874a3ca35.json",
+        "low": "chunks/simaware-sim-h.low.4e903e8800deee14.json"
+      }
+    },
+    {
+      "id": "simaware:SIM-I",
+      "sourceId": "simaware",
+      "region": "SIM-I",
+      "featureCount": 7,
+      "details": {
+        "high": "chunks/simaware-sim-i.high.5774f577e798f75c.json",
+        "medium": "chunks/simaware-sim-i.medium.3ed8e08cffb97324.json",
+        "low": "chunks/simaware-sim-i.low.a1ddc9e411aff35a.json"
+      }
+    },
+    {
+      "id": "simaware:SIM-J",
+      "sourceId": "simaware",
+      "region": "SIM-J",
+      "featureCount": 6,
+      "details": {
+        "high": "chunks/simaware-sim-j.high.69a6be32def5689a.json",
+        "medium": "chunks/simaware-sim-j.medium.69ce761607c21aa1.json",
+        "low": "chunks/simaware-sim-j.low.41b588d4e70017cb.json"
+      }
+    },
+    {
+      "id": "simaware:SIM-K",
+      "sourceId": "simaware",
+      "region": "SIM-K",
+      "featureCount": 5,
+      "details": {
+        "high": "chunks/simaware-sim-k.high.a6697ccf162af3d1.json",
+        "medium": "chunks/simaware-sim-k.medium.0ca0528deeee3d3c.json",
+        "low": "chunks/simaware-sim-k.low.0816af9ec38e23bf.json"
+      }
+    },
+    {
+      "id": "simaware:SIM-L",
+      "sourceId": "simaware",
+      "region": "SIM-L",
+      "featureCount": 239,
+      "details": {
+        "high": "chunks/simaware-sim-l.high.9d5baf5df2e0f5ea.json",
+        "medium": "chunks/simaware-sim-l.medium.3bf3458d56a5c479.json",
+        "low": "chunks/simaware-sim-l.low.6e40b504c4f118de.json"
+      }
+    },
+    {
+      "id": "simaware:SIM-M",
+      "sourceId": "simaware",
+      "region": "SIM-M",
+      "featureCount": 74,
+      "details": {
+        "high": "chunks/simaware-sim-m.high.10d4f4fe2b8f224d.json",
+        "medium": "chunks/simaware-sim-m.medium.5e32acbf1ba1ec62.json",
+        "low": "chunks/simaware-sim-m.low.251881e000ac3f9a.json"
+      }
+    },
+    {
+      "id": "simaware:SIM-N",
+      "sourceId": "simaware",
+      "region": "SIM-N",
+      "featureCount": 52,
+      "details": {
+        "high": "chunks/simaware-sim-n.high.583099c439fdd591.json",
+        "medium": "chunks/simaware-sim-n.medium.e5eec5d9d0a5769f.json",
+        "low": "chunks/simaware-sim-n.low.092df2a10dcf9de4.json"
+      }
+    },
+    {
+      "id": "simaware:SIM-O",
+      "sourceId": "simaware",
+      "region": "SIM-O",
+      "featureCount": 34,
+      "details": {
+        "high": "chunks/simaware-sim-o.high.10178f22d9c16a80.json",
+        "medium": "chunks/simaware-sim-o.medium.cc17cf70b22b3f91.json",
+        "low": "chunks/simaware-sim-o.low.90df5092c926c509.json"
+      }
+    },
+    {
+      "id": "simaware:SIM-P",
+      "sourceId": "simaware",
+      "region": "SIM-P",
+      "featureCount": 18,
+      "details": {
+        "high": "chunks/simaware-sim-p.high.7c9d5fccb01e78aa.json",
+        "medium": "chunks/simaware-sim-p.medium.545f0e24f2c6ce20.json",
+        "low": "chunks/simaware-sim-p.low.80050ef47f574761.json"
+      }
+    },
+    {
+      "id": "simaware:SIM-R",
+      "sourceId": "simaware",
+      "region": "SIM-R",
+      "featureCount": 57,
+      "details": {
+        "high": "chunks/simaware-sim-r.high.f2f79fe7bf7c9ab2.json",
+        "medium": "chunks/simaware-sim-r.medium.3feb55dd56799501.json",
+        "low": "chunks/simaware-sim-r.low.e07b42f46a70174e.json"
+      }
+    },
+    {
+      "id": "simaware:SIM-S",
+      "sourceId": "simaware",
+      "region": "SIM-S",
+      "featureCount": 107,
+      "details": {
+        "high": "chunks/simaware-sim-s.high.ca65f4a866bf0096.json",
+        "medium": "chunks/simaware-sim-s.medium.5914c83d0ddc1668.json",
+        "low": "chunks/simaware-sim-s.low.7d98d5ab5c35a67e.json"
+      }
+    },
+    {
+      "id": "simaware:SIM-T",
+      "sourceId": "simaware",
+      "region": "SIM-T",
+      "featureCount": 31,
+      "details": {
+        "high": "chunks/simaware-sim-t.high.2ce61b0415166208.json",
+        "medium": "chunks/simaware-sim-t.medium.4a4c01d983fcb512.json",
+        "low": "chunks/simaware-sim-t.low.579f5acd998042ae.json"
+      }
+    },
+    {
+      "id": "simaware:SIM-U",
+      "sourceId": "simaware",
+      "region": "SIM-U",
+      "featureCount": 154,
+      "details": {
+        "high": "chunks/simaware-sim-u.high.4986a5a75fe0c865.json",
+        "medium": "chunks/simaware-sim-u.medium.53bffce77f967ff1.json",
+        "low": "chunks/simaware-sim-u.low.bc46e2a33bda84a1.json"
+      }
+    },
+    {
+      "id": "simaware:SIM-V",
+      "sourceId": "simaware",
+      "region": "SIM-V",
+      "featureCount": 54,
+      "details": {
+        "high": "chunks/simaware-sim-v.high.b597c660b21aa38f.json",
+        "medium": "chunks/simaware-sim-v.medium.4d32c18f4b648fd9.json",
+        "low": "chunks/simaware-sim-v.low.a5e7419fcb959dc4.json"
+      }
+    },
+    {
+      "id": "simaware:SIM-W",
+      "sourceId": "simaware",
+      "region": "SIM-W",
+      "featureCount": 30,
+      "details": {
+        "high": "chunks/simaware-sim-w.high.abdeb26100630ad2.json",
+        "medium": "chunks/simaware-sim-w.medium.97da8c79daff7a95.json",
+        "low": "chunks/simaware-sim-w.low.d9989cfc42fd52fd.json"
+      }
+    },
+    {
+      "id": "simaware:SIM-X",
+      "sourceId": "simaware",
+      "region": "SIM-X",
+      "featureCount": 1,
+      "details": {
+        "high": "chunks/simaware-sim-x.high.9cfbeb64ac5bc3bc.json",
+        "medium": "chunks/simaware-sim-x.medium.dd6153d6b10b186c.json",
+        "low": "chunks/simaware-sim-x.low.394e9309fa146776.json"
+      }
+    },
+    {
+      "id": "simaware:SIM-Y",
+      "sourceId": "simaware",
+      "region": "SIM-Y",
+      "featureCount": 45,
+      "details": {
+        "high": "chunks/simaware-sim-y.high.d65a1111c8a05fbf.json",
+        "medium": "chunks/simaware-sim-y.medium.dceb362c4ca295a9.json",
+        "low": "chunks/simaware-sim-y.low.0d05234602716f20.json"
+      }
+    },
+    {
+      "id": "simaware:SIM-Z",
+      "sourceId": "simaware",
+      "region": "SIM-Z",
+      "featureCount": 59,
+      "details": {
+        "high": "chunks/simaware-sim-z.high.be455ea4c8633f14.json",
+        "medium": "chunks/simaware-sim-z.medium.c72f5fa5eae2766b.json",
+        "low": "chunks/simaware-sim-z.low.eeb449c30db0b180.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-AY",
+      "sourceId": "vatglasses",
+      "region": "VG-AY",
+      "featureCount": 34,
+      "details": {
+        "high": "chunks/vatglasses-vg-ay.high.812fea9531c6ad5e.json",
+        "medium": "chunks/vatglasses-vg-ay.medium.a566f94b3a62130a.json",
+        "low": "chunks/vatglasses-vg-ay.low.28086dc0597ce90c.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-BI_BG",
+      "sourceId": "vatglasses",
+      "region": "VG-BI_BG",
+      "featureCount": 63,
+      "details": {
+        "high": "chunks/vatglasses-vg-bi-bg.high.2c7aa7cbf3f9eb3c.json",
+        "medium": "chunks/vatglasses-vg-bi-bg.medium.1f88604ece921521.json",
+        "low": "chunks/vatglasses-vg-bi-bg.low.4afb0b13c11024ea.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-BK_LA_LD_LJ_LQ_LW_LY",
+      "sourceId": "vatglasses",
+      "region": "VG-BK_LA_LD_LJ_LQ_LW_LY",
+      "featureCount": 126,
+      "details": {
+        "high": "chunks/vatglasses-vg-bk-la-ld-lj-lq-lw-ly.high.03675d639b121283.json",
+        "medium": "chunks/vatglasses-vg-bk-la-ld-lj-lq-lw-ly.medium.0415442d5d50ec80.json",
+        "low": "chunks/vatglasses-vg-bk-la-ld-lj-lq-lw-ly.low.c289245f2f3e8de5.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-DA",
+      "sourceId": "vatglasses",
+      "region": "VG-DA",
+      "featureCount": 42,
+      "details": {
+        "high": "chunks/vatglasses-vg-da.high.a24ae73a8be58adc.json",
+        "medium": "chunks/vatglasses-vg-da.medium.cdf2037945bc8d14.json",
+        "low": "chunks/vatglasses-vg-da.low.8b3075d62b9f48b6.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-DB_DG_DX",
+      "sourceId": "vatglasses",
+      "region": "VG-DB_DG_DX",
+      "featureCount": 21,
+      "details": {
+        "high": "chunks/vatglasses-vg-db-dg-dx.high.b10b789b0baca915.json",
+        "medium": "chunks/vatglasses-vg-db-dg-dx.medium.dfd3ebae5f0ae0a8.json",
+        "low": "chunks/vatglasses-vg-db-dg-dx.low.518f15aac80afefc.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-DF_DR",
+      "sourceId": "vatglasses",
+      "region": "VG-DF_DR",
+      "featureCount": 17,
+      "details": {
+        "high": "chunks/vatglasses-vg-df-dr.high.5ae982156d747ede.json",
+        "medium": "chunks/vatglasses-vg-df-dr.medium.8fc4061a123280a9.json",
+        "low": "chunks/vatglasses-vg-df-dr.low.6f5ef7030880fe78.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-DI_GA_GB_GF_GG_GL_GO_GQ_GU",
+      "sourceId": "vatglasses",
+      "region": "VG-DI_GA_GB_GF_GG_GL_GO_GQ_GU",
+      "featureCount": 72,
+      "details": {
+        "high": "chunks/vatglasses-vg-di-ga-gb-gf-gg-gl-go-gq-gu.high.a45c0da23d0d7907.json",
+        "medium": "chunks/vatglasses-vg-di-ga-gb-gf-gg-gl-go-gq-gu.medium.49993551ed85098b.json",
+        "low": "chunks/vatglasses-vg-di-ga-gb-gf-gg-gl-go-gq-gu.low.ea036af63ca47870.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-DN",
+      "sourceId": "vatglasses",
+      "region": "VG-DN",
+      "featureCount": 81,
+      "details": {
+        "high": "chunks/vatglasses-vg-dn.high.6ce78b2f444fd941.json",
+        "medium": "chunks/vatglasses-vg-dn.medium.78a2d294b6f997bd.json",
+        "low": "chunks/vatglasses-vg-dn.low.c4f0ba62d4a90dfa.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-DT",
+      "sourceId": "vatglasses",
+      "region": "VG-DT",
+      "featureCount": 65,
+      "details": {
+        "high": "chunks/vatglasses-vg-dt.high.71523e2b11235891.json",
+        "medium": "chunks/vatglasses-vg-dt.medium.86d3ffda27ca2919.json",
+        "low": "chunks/vatglasses-vg-dt.low.b4f097b864de4c52.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-EB_EL",
+      "sourceId": "vatglasses",
+      "region": "VG-EB_EL",
+      "featureCount": 115,
+      "details": {
+        "high": "chunks/vatglasses-vg-eb-el.high.2c2c9121666a7f75.json",
+        "medium": "chunks/vatglasses-vg-eb-el.medium.8154e0b5027b8b92.json",
+        "low": "chunks/vatglasses-vg-eb-el.low.c04292076160eb8b.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-ED",
+      "sourceId": "vatglasses",
+      "region": "VG-ED",
+      "featureCount": 321,
+      "details": {
+        "high": "chunks/vatglasses-vg-ed.high.1fd7d54301324452.json",
+        "medium": "chunks/vatglasses-vg-ed.medium.ba6655b689f4ce32.json",
+        "low": "chunks/vatglasses-vg-ed.low.caf9354e4e4fda62.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-EE",
+      "sourceId": "vatglasses",
+      "region": "VG-EE",
+      "featureCount": 37,
+      "details": {
+        "high": "chunks/vatglasses-vg-ee.high.61553f703583c2cf.json",
+        "medium": "chunks/vatglasses-vg-ee.medium.86fa08ec888eb1e6.json",
+        "low": "chunks/vatglasses-vg-ee.low.627c1c959f945fcb.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-EF",
+      "sourceId": "vatglasses",
+      "region": "VG-EF",
+      "featureCount": 72,
+      "details": {
+        "high": "chunks/vatglasses-vg-ef.high.ee4f878110af3b0f.json",
+        "medium": "chunks/vatglasses-vg-ef.medium.be09bfd55baade78.json",
+        "low": "chunks/vatglasses-vg-ef.low.c44c952dc5f041f3.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-EG",
+      "sourceId": "vatglasses",
+      "region": "VG-EG",
+      "featureCount": 982,
+      "details": {
+        "high": "chunks/vatglasses-vg-eg.high.cdfe84e6aa36aeeb.json",
+        "medium": "chunks/vatglasses-vg-eg.medium.0b66796b10e59bf3.json",
+        "low": "chunks/vatglasses-vg-eg.low.9be11dd96ee4d511.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-EH",
+      "sourceId": "vatglasses",
+      "region": "VG-EH",
+      "featureCount": 80,
+      "details": {
+        "high": "chunks/vatglasses-vg-eh.high.7f6c8027b3f4b774.json",
+        "medium": "chunks/vatglasses-vg-eh.medium.20eac8bcb3e22b85.json",
+        "low": "chunks/vatglasses-vg-eh.low.2bc07ca681f73343.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-EI",
+      "sourceId": "vatglasses",
+      "region": "VG-EI",
+      "featureCount": 225,
+      "details": {
+        "high": "chunks/vatglasses-vg-ei.high.5a13deb86d78add9.json",
+        "medium": "chunks/vatglasses-vg-ei.medium.542b51aaf0ba89f6.json",
+        "low": "chunks/vatglasses-vg-ei.low.652e986ed5ada2fd.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-EK",
+      "sourceId": "vatglasses",
+      "region": "VG-EK",
+      "featureCount": 119,
+      "details": {
+        "high": "chunks/vatglasses-vg-ek.high.99339d60e4570313.json",
+        "medium": "chunks/vatglasses-vg-ek.medium.427be4d90546e44b.json",
+        "low": "chunks/vatglasses-vg-ek.low.a394bd4bc5a0541f.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-EN",
+      "sourceId": "vatglasses",
+      "region": "VG-EN",
+      "featureCount": 316,
+      "details": {
+        "high": "chunks/vatglasses-vg-en.high.a4b3d051966e4680.json",
+        "medium": "chunks/vatglasses-vg-en.medium.72769685a627d7af.json",
+        "low": "chunks/vatglasses-vg-en.low.2198ccdb7f683045.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-EP",
+      "sourceId": "vatglasses",
+      "region": "VG-EP",
+      "featureCount": 220,
+      "details": {
+        "high": "chunks/vatglasses-vg-ep.high.7403aa8a6ad4d7b7.json",
+        "medium": "chunks/vatglasses-vg-ep.medium.f710dd64556cf43a.json",
+        "low": "chunks/vatglasses-vg-ep.low.30e9f7ad3b3e4ecc.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-ES",
+      "sourceId": "vatglasses",
+      "region": "VG-ES",
+      "featureCount": 301,
+      "details": {
+        "high": "chunks/vatglasses-vg-es.high.8e72a822c1ad94db.json",
+        "medium": "chunks/vatglasses-vg-es.medium.aaaa4593a8641d68.json",
+        "low": "chunks/vatglasses-vg-es.low.60faa52b88826c27.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-EV",
+      "sourceId": "vatglasses",
+      "region": "VG-EV",
+      "featureCount": 12,
+      "details": {
+        "high": "chunks/vatglasses-vg-ev.high.b016b6a315464366.json",
+        "medium": "chunks/vatglasses-vg-ev.medium.f74a68e95f56c163.json",
+        "low": "chunks/vatglasses-vg-ev.low.ae374ee4e6077ae0.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-EY",
+      "sourceId": "vatglasses",
+      "region": "VG-EY",
+      "featureCount": 26,
+      "details": {
+        "high": "chunks/vatglasses-vg-ey.high.741a71032b690738.json",
+        "medium": "chunks/vatglasses-vg-ey.medium.106b33e04bcc1abb.json",
+        "low": "chunks/vatglasses-vg-ey.low.e28c4482b3962378.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-FA_FD_FX",
+      "sourceId": "vatglasses",
+      "region": "VG-FA_FD_FX",
+      "featureCount": 140,
+      "details": {
+        "high": "chunks/vatglasses-vg-fa-fd-fx.high.4045769e6653f1e2.json",
+        "medium": "chunks/vatglasses-vg-fa-fd-fx.medium.691e205c1c0ad280.json",
+        "low": "chunks/vatglasses-vg-fa-fd-fx.low.f36c3232cc51c1ee.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-FB",
+      "sourceId": "vatglasses",
+      "region": "VG-FB",
+      "featureCount": 16,
+      "details": {
+        "high": "chunks/vatglasses-vg-fb.high.7a9a1b325c6da047.json",
+        "medium": "chunks/vatglasses-vg-fb.medium.aafbf5aab10446f9.json",
+        "low": "chunks/vatglasses-vg-fb.low.9fcd82f75c25ddae.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-FC_FE_FG_FK_FO_FP",
+      "sourceId": "vatglasses",
+      "region": "VG-FC_FE_FG_FK_FO_FP",
+      "featureCount": 56,
+      "details": {
+        "high": "chunks/vatglasses-vg-fc-fe-fg-fk-fo-fp.high.6ae7ce1668e72856.json",
+        "medium": "chunks/vatglasses-vg-fc-fe-fg-fk-fo-fp.medium.8b0f6c61114aeb94.json",
+        "low": "chunks/vatglasses-vg-fc-fe-fg-fk-fo-fp.low.2278ddd8e6431f04.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-FI_FJ",
+      "sourceId": "vatglasses",
+      "region": "VG-FI_FJ",
+      "featureCount": 6,
+      "details": {
+        "high": "chunks/vatglasses-vg-fi-fj.high.675c060a8afea7a6.json",
+        "medium": "chunks/vatglasses-vg-fi-fj.medium.aa222969f830a3d7.json",
+        "low": "chunks/vatglasses-vg-fi-fj.low.fa06cef0654257e4.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-FL",
+      "sourceId": "vatglasses",
+      "region": "VG-FL",
+      "featureCount": 36,
+      "details": {
+        "high": "chunks/vatglasses-vg-fl.high.7f803d0864e9ae64.json",
+        "medium": "chunks/vatglasses-vg-fl.medium.3a8991a952ab40b9.json",
+        "low": "chunks/vatglasses-vg-fl.low.8dac4334be46e9c6.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-FM",
+      "sourceId": "vatglasses",
+      "region": "VG-FM",
+      "featureCount": 13,
+      "details": {
+        "high": "chunks/vatglasses-vg-fm.high.2d3f06acfb37a783.json",
+        "medium": "chunks/vatglasses-vg-fm.medium.7fbfcfa616af0bb4.json",
+        "low": "chunks/vatglasses-vg-fm.low.22e59894d0ceafcc.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-FN",
+      "sourceId": "vatglasses",
+      "region": "VG-FN",
+      "featureCount": 19,
+      "details": {
+        "high": "chunks/vatglasses-vg-fn.high.1f894fc70e818827.json",
+        "medium": "chunks/vatglasses-vg-fn.medium.279f88b84e08fa6e.json",
+        "low": "chunks/vatglasses-vg-fn.low.8f9454c9d42c5a91.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-FQ",
+      "sourceId": "vatglasses",
+      "region": "VG-FQ",
+      "featureCount": 41,
+      "details": {
+        "high": "chunks/vatglasses-vg-fq.high.5de6d35335038ddc.json",
+        "medium": "chunks/vatglasses-vg-fq.medium.bd5e93ef5792ba40.json",
+        "low": "chunks/vatglasses-vg-fq.low.77796e3ce7f0569a.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-FS",
+      "sourceId": "vatglasses",
+      "region": "VG-FS",
+      "featureCount": 13,
+      "details": {
+        "high": "chunks/vatglasses-vg-fs.high.32a1aa2b564becfb.json",
+        "medium": "chunks/vatglasses-vg-fs.medium.363fca082c4a86f0.json",
+        "low": "chunks/vatglasses-vg-fs.low.191e6d1499e0fe6a.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-FT",
+      "sourceId": "vatglasses",
+      "region": "VG-FT",
+      "featureCount": 15,
+      "details": {
+        "high": "chunks/vatglasses-vg-ft.high.dde2d4f94b06625a.json",
+        "medium": "chunks/vatglasses-vg-ft.medium.2ee07951e28318a9.json",
+        "low": "chunks/vatglasses-vg-ft.low.70a8802e7afea9d6.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-FV",
+      "sourceId": "vatglasses",
+      "region": "VG-FV",
+      "featureCount": 36,
+      "details": {
+        "high": "chunks/vatglasses-vg-fv.high.c6c7e421c4110a20.json",
+        "medium": "chunks/vatglasses-vg-fv.medium.d94b277872c18f09.json",
+        "low": "chunks/vatglasses-vg-fv.low.7c121019aeadaae4.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-FW",
+      "sourceId": "vatglasses",
+      "region": "VG-FW",
+      "featureCount": 11,
+      "details": {
+        "high": "chunks/vatglasses-vg-fw.high.646e109ec901e1c9.json",
+        "medium": "chunks/vatglasses-vg-fw.medium.0a72429ea65c22d7.json",
+        "low": "chunks/vatglasses-vg-fw.low.e83cda94e1176ae9.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-FY",
+      "sourceId": "vatglasses",
+      "region": "VG-FY",
+      "featureCount": 31,
+      "details": {
+        "high": "chunks/vatglasses-vg-fy.high.95622aec323b3f7a.json",
+        "medium": "chunks/vatglasses-vg-fy.medium.9916aff3d4a570c2.json",
+        "low": "chunks/vatglasses-vg-fy.low.3be3c20096d0666a.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-FZ",
+      "sourceId": "vatglasses",
+      "region": "VG-FZ",
+      "featureCount": 64,
+      "details": {
+        "high": "chunks/vatglasses-vg-fz.high.3650745975e707dc.json",
+        "medium": "chunks/vatglasses-vg-fz.medium.af00cca1ba2e1902.json",
+        "low": "chunks/vatglasses-vg-fz.low.3f727e0b4a25e4e2.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-GC",
+      "sourceId": "vatglasses",
+      "region": "VG-GC",
+      "featureCount": 86,
+      "details": {
+        "high": "chunks/vatglasses-vg-gc.high.770126738566c09f.json",
+        "medium": "chunks/vatglasses-vg-gc.medium.6c8213c982c353ac.json",
+        "low": "chunks/vatglasses-vg-gc.low.47bdafc131b167c4.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-GM",
+      "sourceId": "vatglasses",
+      "region": "VG-GM",
+      "featureCount": 95,
+      "details": {
+        "high": "chunks/vatglasses-vg-gm.high.15e37a74b6a24217.json",
+        "medium": "chunks/vatglasses-vg-gm.medium.1d3b4a9a05fdaa5e.json",
+        "low": "chunks/vatglasses-vg-gm.low.338bc619139b0638.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-GV",
+      "sourceId": "vatglasses",
+      "region": "VG-GV",
+      "featureCount": 11,
+      "details": {
+        "high": "chunks/vatglasses-vg-gv.high.65ae30e16a709ff3.json",
+        "medium": "chunks/vatglasses-vg-gv.medium.8efbde240caaa088.json",
+        "low": "chunks/vatglasses-vg-gv.low.1295868e0f1eed50.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-HA_HD",
+      "sourceId": "vatglasses",
+      "region": "VG-HA_HD",
+      "featureCount": 32,
+      "details": {
+        "high": "chunks/vatglasses-vg-ha-hd.high.fd4f167d63f0a8d8.json",
+        "medium": "chunks/vatglasses-vg-ha-hd.medium.d9c6d98479c927a2.json",
+        "low": "chunks/vatglasses-vg-ha-hd.low.0d2e88ea1d30b0de.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-HB_HR_HT",
+      "sourceId": "vatglasses",
+      "region": "VG-HB_HR_HT",
+      "featureCount": 29,
+      "details": {
+        "high": "chunks/vatglasses-vg-hb-hr-ht.high.4397f800b08c4a2e.json",
+        "medium": "chunks/vatglasses-vg-hb-hr-ht.medium.5a079586cedad072.json",
+        "low": "chunks/vatglasses-vg-hb-hr-ht.low.80c2dd836ec5096c.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-HC",
+      "sourceId": "vatglasses",
+      "region": "VG-HC",
+      "featureCount": 15,
+      "details": {
+        "high": "chunks/vatglasses-vg-hc.high.77801d04707794ea.json",
+        "medium": "chunks/vatglasses-vg-hc.medium.4baf111ff5c700d2.json",
+        "low": "chunks/vatglasses-vg-hc.low.cf2ff46ed639fa34.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-HE",
+      "sourceId": "vatglasses",
+      "region": "VG-HE",
+      "featureCount": 112,
+      "details": {
+        "high": "chunks/vatglasses-vg-he.high.f71ea0f80336dd04.json",
+        "medium": "chunks/vatglasses-vg-he.medium.9095985580545bde.json",
+        "low": "chunks/vatglasses-vg-he.low.f2fa7400b30e3f55.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-HH",
+      "sourceId": "vatglasses",
+      "region": "VG-HH",
+      "featureCount": 7,
+      "details": {
+        "high": "chunks/vatglasses-vg-hh.high.a529350859617dc7.json",
+        "medium": "chunks/vatglasses-vg-hh.medium.8130c51dbafec35b.json",
+        "low": "chunks/vatglasses-vg-hh.low.b52722a73bb85c1b.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-HJ_HS",
+      "sourceId": "vatglasses",
+      "region": "VG-HJ_HS",
+      "featureCount": 35,
+      "details": {
+        "high": "chunks/vatglasses-vg-hj-hs.high.7713bdeae690d58c.json",
+        "medium": "chunks/vatglasses-vg-hj-hs.medium.b80f2cb0aa2c3676.json",
+        "low": "chunks/vatglasses-vg-hj-hs.low.d7017ec049ea5329.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-HK",
+      "sourceId": "vatglasses",
+      "region": "VG-HK",
+      "featureCount": 44,
+      "details": {
+        "high": "chunks/vatglasses-vg-hk.high.98c79e97db8f83a4.json",
+        "medium": "chunks/vatglasses-vg-hk.medium.728fbab8c54ac7fd.json",
+        "low": "chunks/vatglasses-vg-hk.low.b58e728c8a556ea3.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-HL",
+      "sourceId": "vatglasses",
+      "region": "VG-HL",
+      "featureCount": 22,
+      "details": {
+        "high": "chunks/vatglasses-vg-hl.high.18158a63c038d8ca.json",
+        "medium": "chunks/vatglasses-vg-hl.medium.90706c337f6b2bce.json",
+        "low": "chunks/vatglasses-vg-hl.low.d562f63b4a3df31e.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-HU",
+      "sourceId": "vatglasses",
+      "region": "VG-HU",
+      "featureCount": 10,
+      "details": {
+        "high": "chunks/vatglasses-vg-hu.high.9e864b8128a806eb.json",
+        "medium": "chunks/vatglasses-vg-hu.medium.89c493d87054b772.json",
+        "low": "chunks/vatglasses-vg-hu.low.c44048b0f2d5eecb.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-LB",
+      "sourceId": "vatglasses",
+      "region": "VG-LB",
+      "featureCount": 38,
+      "details": {
+        "high": "chunks/vatglasses-vg-lb.high.fb557b4208bd59cc.json",
+        "medium": "chunks/vatglasses-vg-lb.medium.06eb755f9bc6341a.json",
+        "low": "chunks/vatglasses-vg-lb.low.1546f6986e00ccb2.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-LC",
+      "sourceId": "vatglasses",
+      "region": "VG-LC",
+      "featureCount": 21,
+      "details": {
+        "high": "chunks/vatglasses-vg-lc.high.9ab25e5878b22357.json",
+        "medium": "chunks/vatglasses-vg-lc.medium.2662928e4c1570c7.json",
+        "low": "chunks/vatglasses-vg-lc.low.c1794b7aede3eeeb.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-LE",
+      "sourceId": "vatglasses",
+      "region": "VG-LE",
+      "featureCount": 709,
+      "details": {
+        "high": "chunks/vatglasses-vg-le.high.e264bf5af6c5b53e.json",
+        "medium": "chunks/vatglasses-vg-le.medium.c300d43d50f3a6bd.json",
+        "low": "chunks/vatglasses-vg-le.low.9e720cd6bf10fc3b.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-LF",
+      "sourceId": "vatglasses",
+      "region": "VG-LF",
+      "featureCount": 915,
+      "details": {
+        "high": "chunks/vatglasses-vg-lf.high.c80104a5ba481ba3.json",
+        "medium": "chunks/vatglasses-vg-lf.medium.d1a26993fa8ccd30.json",
+        "low": "chunks/vatglasses-vg-lf.low.1401de9dc09509e5.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-LG",
+      "sourceId": "vatglasses",
+      "region": "VG-LG",
+      "featureCount": 94,
+      "details": {
+        "high": "chunks/vatglasses-vg-lg.high.3418f467aad4a57b.json",
+        "medium": "chunks/vatglasses-vg-lg.medium.6af0f6c8999e8b39.json",
+        "low": "chunks/vatglasses-vg-lg.low.37e0e5f281b385a8.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-LH",
+      "sourceId": "vatglasses",
+      "region": "VG-LH",
+      "featureCount": 41,
+      "details": {
+        "high": "chunks/vatglasses-vg-lh.high.bc5470e69e150cd0.json",
+        "medium": "chunks/vatglasses-vg-lh.medium.ec4a39da331279b0.json",
+        "low": "chunks/vatglasses-vg-lh.low.9b87bef49bd09369.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-LI",
+      "sourceId": "vatglasses",
+      "region": "VG-LI",
+      "featureCount": 239,
+      "details": {
+        "high": "chunks/vatglasses-vg-li.high.af035f65a34526c5.json",
+        "medium": "chunks/vatglasses-vg-li.medium.e7f05dd56d9595d6.json",
+        "low": "chunks/vatglasses-vg-li.low.b3863829c78b0580.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-LK",
+      "sourceId": "vatglasses",
+      "region": "VG-LK",
+      "featureCount": 382,
+      "details": {
+        "high": "chunks/vatglasses-vg-lk.high.7b32df909020228a.json",
+        "medium": "chunks/vatglasses-vg-lk.medium.440c8f48c01be319.json",
+        "low": "chunks/vatglasses-vg-lk.low.a72da09006df0f10.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-LM",
+      "sourceId": "vatglasses",
+      "region": "VG-LM",
+      "featureCount": 8,
+      "details": {
+        "high": "chunks/vatglasses-vg-lm.high.454b6bbab675cc45.json",
+        "medium": "chunks/vatglasses-vg-lm.medium.758d9915051e61d2.json",
+        "low": "chunks/vatglasses-vg-lm.low.e77ea7db176b164f.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-LO",
+      "sourceId": "vatglasses",
+      "region": "VG-LO",
+      "featureCount": 82,
+      "details": {
+        "high": "chunks/vatglasses-vg-lo.high.94509d0d34f2c81b.json",
+        "medium": "chunks/vatglasses-vg-lo.medium.7a2d3b717f3ae377.json",
+        "low": "chunks/vatglasses-vg-lo.low.a8aa2a02b1deec92.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-LPPC",
+      "sourceId": "vatglasses",
+      "region": "VG-LPPC",
+      "featureCount": 67,
+      "details": {
+        "high": "chunks/vatglasses-vg-lppc.high.606c79f5be0903ec.json",
+        "medium": "chunks/vatglasses-vg-lppc.medium.1ff14daff93774a9.json",
+        "low": "chunks/vatglasses-vg-lppc.low.d69f1b0ed4e489ea.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-LPPO",
+      "sourceId": "vatglasses",
+      "region": "VG-LPPO",
+      "featureCount": 18,
+      "details": {
+        "high": "chunks/vatglasses-vg-lppo.high.2430a2af8f7c7359.json",
+        "medium": "chunks/vatglasses-vg-lppo.medium.25e7863815b4e69f.json",
+        "low": "chunks/vatglasses-vg-lppo.low.884a42db09492c68.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-LR",
+      "sourceId": "vatglasses",
+      "region": "VG-LR",
+      "featureCount": 72,
+      "details": {
+        "high": "chunks/vatglasses-vg-lr.high.1319efea8cd16069.json",
+        "medium": "chunks/vatglasses-vg-lr.medium.737b6fbe85584052.json",
+        "low": "chunks/vatglasses-vg-lr.low.8694e724e2b74fee.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-LS",
+      "sourceId": "vatglasses",
+      "region": "VG-LS",
+      "featureCount": 118,
+      "details": {
+        "high": "chunks/vatglasses-vg-ls.high.e49c961562be50bc.json",
+        "medium": "chunks/vatglasses-vg-ls.medium.a056b52177dce238.json",
+        "low": "chunks/vatglasses-vg-ls.low.0ab302ae4a2334d6.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-LT",
+      "sourceId": "vatglasses",
+      "region": "VG-LT",
+      "featureCount": 109,
+      "details": {
+        "high": "chunks/vatglasses-vg-lt.high.d0a2a083d21f081d.json",
+        "medium": "chunks/vatglasses-vg-lt.medium.2517196329208a7a.json",
+        "low": "chunks/vatglasses-vg-lt.low.ef72de8492df5109.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-LU",
+      "sourceId": "vatglasses",
+      "region": "VG-LU",
+      "featureCount": 8,
+      "details": {
+        "high": "chunks/vatglasses-vg-lu.high.b4d6073d25d65d89.json",
+        "medium": "chunks/vatglasses-vg-lu.medium.051fd4f3f6590dc0.json",
+        "low": "chunks/vatglasses-vg-lu.low.c5a449532c29998d.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-LX",
+      "sourceId": "vatglasses",
+      "region": "VG-LX",
+      "featureCount": 3,
+      "details": {
+        "high": "chunks/vatglasses-vg-lx.high.101bffe735e4d9b8.json",
+        "medium": "chunks/vatglasses-vg-lx.medium.99375e942cc549d1.json",
+        "low": "chunks/vatglasses-vg-lx.low.c5f4364a7e309279.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-LZ",
+      "sourceId": "vatglasses",
+      "region": "VG-LZ",
+      "featureCount": 44,
+      "details": {
+        "high": "chunks/vatglasses-vg-lz.high.c94473d49d345b9a.json",
+        "medium": "chunks/vatglasses-vg-lz.medium.d59d93c0acec988e.json",
+        "low": "chunks/vatglasses-vg-lz.low.cafb1eafa679cb12.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-MD",
+      "sourceId": "vatglasses",
+      "region": "VG-MD",
+      "featureCount": 21,
+      "details": {
+        "high": "chunks/vatglasses-vg-md.high.7d3cca8860e60bfd.json",
+        "medium": "chunks/vatglasses-vg-md.medium.032c07d32ffe07b5.json",
+        "low": "chunks/vatglasses-vg-md.low.7c229489a26addd4.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-MG_MH_MN_MR_MS_MZ",
+      "sourceId": "vatglasses",
+      "region": "VG-MG_MH_MN_MR_MS_MZ",
+      "featureCount": 31,
+      "details": {
+        "high": "chunks/vatglasses-vg-mg-mh-mn-mr-ms-mz.high.11bc31b32bae9d04.json",
+        "medium": "chunks/vatglasses-vg-mg-mh-mn-mr-ms-mz.medium.7f7f5d12fc1b6dfe.json",
+        "low": "chunks/vatglasses-vg-mg-mh-mn-mr-ms-mz.low.cfaa9a367fc0c2c5.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-MK",
+      "sourceId": "vatglasses",
+      "region": "VG-MK",
+      "featureCount": 22,
+      "details": {
+        "high": "chunks/vatglasses-vg-mk.high.570bb5e19bd84c59.json",
+        "medium": "chunks/vatglasses-vg-mk.medium.61a42b943b96a68a.json",
+        "low": "chunks/vatglasses-vg-mk.low.a725ce7315dfa62b.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-MMFO",
+      "sourceId": "vatglasses",
+      "region": "VG-MMFO",
+      "featureCount": 1,
+      "details": {
+        "high": "chunks/vatglasses-vg-mmfo.high.83237262372ce6d8.json",
+        "medium": "chunks/vatglasses-vg-mmfo.medium.55a973bcb8a7561f.json",
+        "low": "chunks/vatglasses-vg-mmfo.low.9c9791668c9f3e1a.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-MP",
+      "sourceId": "vatglasses",
+      "region": "VG-MP",
+      "featureCount": 10,
+      "details": {
+        "high": "chunks/vatglasses-vg-mp.high.9d12cef2be2ce422.json",
+        "medium": "chunks/vatglasses-vg-mp.medium.f610db98297cc477.json",
+        "low": "chunks/vatglasses-vg-mp.low.3b0e72dde0c8d293.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-MU",
+      "sourceId": "vatglasses",
+      "region": "VG-MU",
+      "featureCount": 11,
+      "details": {
+        "high": "chunks/vatglasses-vg-mu.high.cf1670c5b60b56b2.json",
+        "medium": "chunks/vatglasses-vg-mu.medium.75bf2d3f7f95cc46.json",
+        "low": "chunks/vatglasses-vg-mu.low.73695e9ec1f1b984.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-NAT",
+      "sourceId": "vatglasses",
+      "region": "VG-NAT",
+      "featureCount": 7,
+      "details": {
+        "high": "chunks/vatglasses-vg-nat.high.a9d68726f8a16f37.json",
+        "medium": "chunks/vatglasses-vg-nat.medium.2610016cc18ecd18.json",
+        "low": "chunks/vatglasses-vg-nat.low.650db18ebef03642.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-NC",
+      "sourceId": "vatglasses",
+      "region": "VG-NC",
+      "featureCount": 4,
+      "details": {
+        "high": "chunks/vatglasses-vg-nc.high.d0afb01e6a0c50c7.json",
+        "medium": "chunks/vatglasses-vg-nc.medium.66dedcf3cd24eaa2.json",
+        "low": "chunks/vatglasses-vg-nc.low.13aca3c8e2aa73fc.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-NF",
+      "sourceId": "vatglasses",
+      "region": "VG-NF",
+      "featureCount": 10,
+      "details": {
+        "high": "chunks/vatglasses-vg-nf.high.06b080c6948680fd.json",
+        "medium": "chunks/vatglasses-vg-nf.medium.aa394923f466904c.json",
+        "low": "chunks/vatglasses-vg-nf.low.1e5876079be4871d.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-NODATA",
+      "sourceId": "vatglasses",
+      "region": "VG-NODATA",
+      "featureCount": 101,
+      "details": {
+        "high": "chunks/vatglasses-vg-nodata.high.776d443769064a0a.json",
+        "medium": "chunks/vatglasses-vg-nodata.medium.c1caa447981a241b.json",
+        "low": "chunks/vatglasses-vg-nodata.low.7dd566d9fb08b112.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-NS",
+      "sourceId": "vatglasses",
+      "region": "VG-NS",
+      "featureCount": 3,
+      "details": {
+        "high": "chunks/vatglasses-vg-ns.high.7df1692b7c73ee8b.json",
+        "medium": "chunks/vatglasses-vg-ns.medium.ec0f7e7e3d2127b0.json",
+        "low": "chunks/vatglasses-vg-ns.low.a3a3effa29ec61fe.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-NT",
+      "sourceId": "vatglasses",
+      "region": "VG-NT",
+      "featureCount": 13,
+      "details": {
+        "high": "chunks/vatglasses-vg-nt.high.6b19f43fb2b659b6.json",
+        "medium": "chunks/vatglasses-vg-nt.medium.75c0ab73dcdf9b96.json",
+        "low": "chunks/vatglasses-vg-nt.low.5b1b208af0cfc18d.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-NV",
+      "sourceId": "vatglasses",
+      "region": "VG-NV",
+      "featureCount": 3,
+      "details": {
+        "high": "chunks/vatglasses-vg-nv.high.c71aaceeb2461cb2.json",
+        "medium": "chunks/vatglasses-vg-nv.medium.060e1c733701de1f.json",
+        "low": "chunks/vatglasses-vg-nv.low.ebcfef3ccd4f4422.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-NW",
+      "sourceId": "vatglasses",
+      "region": "VG-NW",
+      "featureCount": 13,
+      "details": {
+        "high": "chunks/vatglasses-vg-nw.high.d0e48ba0330a36e0.json",
+        "medium": "chunks/vatglasses-vg-nw.medium.dfe4d35d9c52a4f5.json",
+        "low": "chunks/vatglasses-vg-nw.low.2123ee181f91035e.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-NZ_NI",
+      "sourceId": "vatglasses",
+      "region": "VG-NZ_NI",
+      "featureCount": 191,
+      "details": {
+        "high": "chunks/vatglasses-vg-nz-ni.high.2bbb7138a5e332b5.json",
+        "medium": "chunks/vatglasses-vg-nz-ni.medium.ccc9c44e8d13760f.json",
+        "low": "chunks/vatglasses-vg-nz-ni.low.f88e325bc6912829.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-OB",
+      "sourceId": "vatglasses",
+      "region": "VG-OB",
+      "featureCount": 22,
+      "details": {
+        "high": "chunks/vatglasses-vg-ob.high.1b1c6359dbcdc008.json",
+        "medium": "chunks/vatglasses-vg-ob.medium.13598fddf9f1566b.json",
+        "low": "chunks/vatglasses-vg-ob.low.92cfc1375df351fc.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-OE",
+      "sourceId": "vatglasses",
+      "region": "VG-OE",
+      "featureCount": 169,
+      "details": {
+        "high": "chunks/vatglasses-vg-oe.high.1efe7f69f89086d7.json",
+        "medium": "chunks/vatglasses-vg-oe.medium.e3576ff2f75130e3.json",
+        "low": "chunks/vatglasses-vg-oe.low.6877c96775b197fd.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-OI",
+      "sourceId": "vatglasses",
+      "region": "VG-OI",
+      "featureCount": 21,
+      "details": {
+        "high": "chunks/vatglasses-vg-oi.high.75b1f6a7292b7e07.json",
+        "medium": "chunks/vatglasses-vg-oi.medium.ba0b15fd18faa31e.json",
+        "low": "chunks/vatglasses-vg-oi.low.b37ea96572d90a6b.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-OK",
+      "sourceId": "vatglasses",
+      "region": "VG-OK",
+      "featureCount": 10,
+      "details": {
+        "high": "chunks/vatglasses-vg-ok.high.bb75b5615c54cd30.json",
+        "medium": "chunks/vatglasses-vg-ok.medium.8db02db7052aaec0.json",
+        "low": "chunks/vatglasses-vg-ok.low.5cbca6d3b56101da.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-OM",
+      "sourceId": "vatglasses",
+      "region": "VG-OM",
+      "featureCount": 114,
+      "details": {
+        "high": "chunks/vatglasses-vg-om.high.de42a3db5d8ef5b2.json",
+        "medium": "chunks/vatglasses-vg-om.medium.579438d969c9cabf.json",
+        "low": "chunks/vatglasses-vg-om.low.b85b2d2633ef7e6f.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-OO",
+      "sourceId": "vatglasses",
+      "region": "VG-OO",
+      "featureCount": 27,
+      "details": {
+        "high": "chunks/vatglasses-vg-oo.high.35aa869c65afc02c.json",
+        "medium": "chunks/vatglasses-vg-oo.medium.e17aec221cff294c.json",
+        "low": "chunks/vatglasses-vg-oo.low.348b8b24eb69d94b.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-OR",
+      "sourceId": "vatglasses",
+      "region": "VG-OR",
+      "featureCount": 33,
+      "details": {
+        "high": "chunks/vatglasses-vg-or.high.d93c8ee74528b3dc.json",
+        "medium": "chunks/vatglasses-vg-or.medium.d51b0db065c29d35.json",
+        "low": "chunks/vatglasses-vg-or.low.f9e383d5cbbda139.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-OT",
+      "sourceId": "vatglasses",
+      "region": "VG-OT",
+      "featureCount": 44,
+      "details": {
+        "high": "chunks/vatglasses-vg-ot.high.7a61b792615e0f17.json",
+        "medium": "chunks/vatglasses-vg-ot.medium.b6badd2121d7b241.json",
+        "low": "chunks/vatglasses-vg-ot.low.0fae7601581b1a00.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-RJ",
+      "sourceId": "vatglasses",
+      "region": "VG-RJ",
+      "featureCount": 2,
+      "details": {
+        "high": "chunks/vatglasses-vg-rj.high.f7e49a696b33187e.json",
+        "medium": "chunks/vatglasses-vg-rj.medium.53a770c352dbaf76.json",
+        "low": "chunks/vatglasses-vg-rj.low.758e448b07a7bf1d.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-SA",
+      "sourceId": "vatglasses",
+      "region": "VG-SA",
+      "featureCount": 84,
+      "details": {
+        "high": "chunks/vatglasses-vg-sa.high.a1e05a667840a5ba.json",
+        "medium": "chunks/vatglasses-vg-sa.medium.ede062c1d064703b.json",
+        "low": "chunks/vatglasses-vg-sa.low.bf0c909a82ef0c73.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-SBAO",
+      "sourceId": "vatglasses",
+      "region": "VG-SBAO",
+      "featureCount": 9,
+      "details": {
+        "high": "chunks/vatglasses-vg-sbao.high.b15fdffe4c649bdb.json",
+        "medium": "chunks/vatglasses-vg-sbao.medium.e250c4239cd6e85f.json",
+        "low": "chunks/vatglasses-vg-sbao.low.f4f48faf4e57048a.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-SBAZ",
+      "sourceId": "vatglasses",
+      "region": "VG-SBAZ",
+      "featureCount": 93,
+      "details": {
+        "high": "chunks/vatglasses-vg-sbaz.high.baa611f1c6450e18.json",
+        "medium": "chunks/vatglasses-vg-sbaz.medium.10a10ccd04ca1614.json",
+        "low": "chunks/vatglasses-vg-sbaz.low.00cb670e33dc6835.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-SBBS",
+      "sourceId": "vatglasses",
+      "region": "VG-SBBS",
+      "featureCount": 111,
+      "details": {
+        "high": "chunks/vatglasses-vg-sbbs.high.71425ed44abbe4e4.json",
+        "medium": "chunks/vatglasses-vg-sbbs.medium.786093dcb43971de.json",
+        "low": "chunks/vatglasses-vg-sbbs.low.2607ed9535f3353d.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-SBCW",
+      "sourceId": "vatglasses",
+      "region": "VG-SBCW",
+      "featureCount": 151,
+      "details": {
+        "high": "chunks/vatglasses-vg-sbcw.high.7324f39581b7c682.json",
+        "medium": "chunks/vatglasses-vg-sbcw.medium.4c25a74ad9fd2c7c.json",
+        "low": "chunks/vatglasses-vg-sbcw.low.9406812f1399212b.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-SBRE",
+      "sourceId": "vatglasses",
+      "region": "VG-SBRE",
+      "featureCount": 84,
+      "details": {
+        "high": "chunks/vatglasses-vg-sbre.high.8b9146d5fa4a70a2.json",
+        "medium": "chunks/vatglasses-vg-sbre.medium.7ca8158d10a3f124.json",
+        "low": "chunks/vatglasses-vg-sbre.low.cfca0bc1428fcd56.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-SC",
+      "sourceId": "vatglasses",
+      "region": "VG-SC",
+      "featureCount": 71,
+      "details": {
+        "high": "chunks/vatglasses-vg-sc.high.36e45a284b146424.json",
+        "medium": "chunks/vatglasses-vg-sc.medium.5b15a11b47fe9a3a.json",
+        "low": "chunks/vatglasses-vg-sc.low.421971b7bc33bee9.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-SE",
+      "sourceId": "vatglasses",
+      "region": "VG-SE",
+      "featureCount": 67,
+      "details": {
+        "high": "chunks/vatglasses-vg-se.high.bd9798febfc0186d.json",
+        "medium": "chunks/vatglasses-vg-se.medium.897ee18e85d12f49.json",
+        "low": "chunks/vatglasses-vg-se.low.92187b5d41b3bfe7.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-SF",
+      "sourceId": "vatglasses",
+      "region": "VG-SF",
+      "featureCount": 2,
+      "details": {
+        "high": "chunks/vatglasses-vg-sf.high.078aa4e8c97211ec.json",
+        "medium": "chunks/vatglasses-vg-sf.medium.078aa4e8c97211ec.json",
+        "low": "chunks/vatglasses-vg-sf.low.73d392e4e8902f1e.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-SG",
+      "sourceId": "vatglasses",
+      "region": "VG-SG",
+      "featureCount": 8,
+      "details": {
+        "high": "chunks/vatglasses-vg-sg.high.e6f30799328e0493.json",
+        "medium": "chunks/vatglasses-vg-sg.medium.bacf4e03011aab48.json",
+        "low": "chunks/vatglasses-vg-sg.low.a70197902fad9c58.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-SIP",
+      "sourceId": "vatglasses",
+      "region": "VG-SIP",
+      "featureCount": 7,
+      "details": {
+        "high": "chunks/vatglasses-vg-sip.high.7dd6f4ad4cd8ded3.json",
+        "medium": "chunks/vatglasses-vg-sip.medium.6106957fdfd4fc1f.json",
+        "low": "chunks/vatglasses-vg-sip.low.07d27a6bea4d6e0e.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-SM",
+      "sourceId": "vatglasses",
+      "region": "VG-SM",
+      "featureCount": 10,
+      "details": {
+        "high": "chunks/vatglasses-vg-sm.high.9a26c2879ad7b087.json",
+        "medium": "chunks/vatglasses-vg-sm.medium.927e42d145697744.json",
+        "low": "chunks/vatglasses-vg-sm.low.03c3634618fbd82f.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-SO",
+      "sourceId": "vatglasses",
+      "region": "VG-SO",
+      "featureCount": 6,
+      "details": {
+        "high": "chunks/vatglasses-vg-so.high.0f546f5111bc41f6.json",
+        "medium": "chunks/vatglasses-vg-so.medium.7fa9c646e53c3a2c.json",
+        "low": "chunks/vatglasses-vg-so.low.96b588013975e099.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-SU",
+      "sourceId": "vatglasses",
+      "region": "VG-SU",
+      "featureCount": 21,
+      "details": {
+        "high": "chunks/vatglasses-vg-su.high.a2fcfe5fe54d4bc0.json",
+        "medium": "chunks/vatglasses-vg-su.medium.94abdd6df9e3ea17.json",
+        "low": "chunks/vatglasses-vg-su.low.5c3644f99aee0787.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-SY",
+      "sourceId": "vatglasses",
+      "region": "VG-SY",
+      "featureCount": 13,
+      "details": {
+        "high": "chunks/vatglasses-vg-sy.high.ec6a394b092446dd.json",
+        "medium": "chunks/vatglasses-vg-sy.medium.75021632f8dfb1a7.json",
+        "low": "chunks/vatglasses-vg-sy.low.092ee3f68947470d.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-TA_TB_TD_TF_TG_TK_TL_TR_TT_TV",
+      "sourceId": "vatglasses",
+      "region": "VG-TA_TB_TD_TF_TG_TK_TL_TR_TT_TV",
+      "featureCount": 67,
+      "details": {
+        "high": "chunks/vatglasses-vg-ta-tb-td-tf-tg-tk-tl-tr-tt-tv.high.1940b86edb71b8ed.json",
+        "medium": "chunks/vatglasses-vg-ta-tb-td-tf-tg-tk-tl-tr-tt-tv.medium.1756cc4e9f88a8e3.json",
+        "low": "chunks/vatglasses-vg-ta-tb-td-tf-tg-tk-tl-tr-tt-tv.low.08435fc69d29ef84.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-TN",
+      "sourceId": "vatglasses",
+      "region": "VG-TN",
+      "featureCount": 14,
+      "details": {
+        "high": "chunks/vatglasses-vg-tn.high.773a1a46c2568827.json",
+        "medium": "chunks/vatglasses-vg-tn.medium.846a4f1a465886f8.json",
+        "low": "chunks/vatglasses-vg-tn.low.7d0ae0e54c49d99d.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-UB",
+      "sourceId": "vatglasses",
+      "region": "VG-UB",
+      "featureCount": 15,
+      "details": {
+        "high": "chunks/vatglasses-vg-ub.high.613573c43c260ce4.json",
+        "medium": "chunks/vatglasses-vg-ub.medium.d0cf82ceed0c9ea1.json",
+        "low": "chunks/vatglasses-vg-ub.low.ce737dde03353b7e.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-UC",
+      "sourceId": "vatglasses",
+      "region": "VG-UC",
+      "featureCount": 21,
+      "details": {
+        "high": "chunks/vatglasses-vg-uc.high.e433857c7010351a.json",
+        "medium": "chunks/vatglasses-vg-uc.medium.9d73136b77a639a7.json",
+        "low": "chunks/vatglasses-vg-uc.low.31c37153cacc5aa6.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-UD",
+      "sourceId": "vatglasses",
+      "region": "VG-UD",
+      "featureCount": 6,
+      "details": {
+        "high": "chunks/vatglasses-vg-ud.high.414c7d53cc64735f.json",
+        "medium": "chunks/vatglasses-vg-ud.medium.1d08a3ba2a6d4358.json",
+        "low": "chunks/vatglasses-vg-ud.low.0bb867f5c46f0834.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-UG",
+      "sourceId": "vatglasses",
+      "region": "VG-UG",
+      "featureCount": 14,
+      "details": {
+        "high": "chunks/vatglasses-vg-ug.high.3462a048c8b1aa20.json",
+        "medium": "chunks/vatglasses-vg-ug.medium.776b8ff48ddd0f19.json",
+        "low": "chunks/vatglasses-vg-ug.low.a024ac2e0931e305.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-UHMM",
+      "sourceId": "vatglasses",
+      "region": "VG-UHMM",
+      "featureCount": 29,
+      "details": {
+        "high": "chunks/vatglasses-vg-uhmm.high.46b06b9bd584809d.json",
+        "medium": "chunks/vatglasses-vg-uhmm.medium.4a104871072ed4fe.json",
+        "low": "chunks/vatglasses-vg-uhmm.low.befbe360b893d0f6.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-UIII",
+      "sourceId": "vatglasses",
+      "region": "VG-UIII",
+      "featureCount": 22,
+      "details": {
+        "high": "chunks/vatglasses-vg-uiii.high.286015b1717b18a5.json",
+        "medium": "chunks/vatglasses-vg-uiii.medium.3da4d5c4941f79d0.json",
+        "low": "chunks/vatglasses-vg-uiii.low.1b97e9d319b7145e.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-UK",
+      "sourceId": "vatglasses",
+      "region": "VG-UK",
+      "featureCount": 109,
+      "details": {
+        "high": "chunks/vatglasses-vg-uk.high.602be1aaea9ea3fc.json",
+        "medium": "chunks/vatglasses-vg-uk.medium.05c5097c277339a6.json",
+        "low": "chunks/vatglasses-vg-uk.low.e0c94077a813bc7e.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-ULLL",
+      "sourceId": "vatglasses",
+      "region": "VG-ULLL",
+      "featureCount": 111,
+      "details": {
+        "high": "chunks/vatglasses-vg-ulll.high.389bb1da5e778fe6.json",
+        "medium": "chunks/vatglasses-vg-ulll.medium.a9e11a4f14b5ff8d.json",
+        "low": "chunks/vatglasses-vg-ulll.low.40cd3abfe09376fa.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-UNKL",
+      "sourceId": "vatglasses",
+      "region": "VG-UNKL",
+      "featureCount": 33,
+      "details": {
+        "high": "chunks/vatglasses-vg-unkl.high.13db096f383ddd2b.json",
+        "medium": "chunks/vatglasses-vg-unkl.medium.4a81a55ae22f298b.json",
+        "low": "chunks/vatglasses-vg-unkl.low.9dd25cc9707a4ffc.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-UNNT",
+      "sourceId": "vatglasses",
+      "region": "VG-UNNT",
+      "featureCount": 46,
+      "details": {
+        "high": "chunks/vatglasses-vg-unnt.high.bc248fcce5b50327.json",
+        "medium": "chunks/vatglasses-vg-unnt.medium.752b6f4d91ba6a3e.json",
+        "low": "chunks/vatglasses-vg-unnt.low.640cff963b39b442.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-URRV",
+      "sourceId": "vatglasses",
+      "region": "VG-URRV",
+      "featureCount": 41,
+      "details": {
+        "high": "chunks/vatglasses-vg-urrv.high.eba22dfd0877cec4.json",
+        "medium": "chunks/vatglasses-vg-urrv.medium.ff961ba435e757fa.json",
+        "low": "chunks/vatglasses-vg-urrv.low.2abeda67b58ac6b5.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-UTA",
+      "sourceId": "vatglasses",
+      "region": "VG-UTA",
+      "featureCount": 22,
+      "details": {
+        "high": "chunks/vatglasses-vg-uta.high.3b10dee2c9d8daa3.json",
+        "medium": "chunks/vatglasses-vg-uta.medium.cfcc92c572288fcb.json",
+        "low": "chunks/vatglasses-vg-uta.low.55f937ae7ecc2985.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-UTD",
+      "sourceId": "vatglasses",
+      "region": "VG-UTD",
+      "featureCount": 16,
+      "details": {
+        "high": "chunks/vatglasses-vg-utd.high.fe62047058d8af5f.json",
+        "medium": "chunks/vatglasses-vg-utd.medium.f2565b270d422892.json",
+        "low": "chunks/vatglasses-vg-utd.low.9d844bef2ce21eba.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-UZ",
+      "sourceId": "vatglasses",
+      "region": "VG-UZ",
+      "featureCount": 39,
+      "details": {
+        "high": "chunks/vatglasses-vg-uz.high.2624259a9b206078.json",
+        "medium": "chunks/vatglasses-vg-uz.medium.489ef9f4ff48812d.json",
+        "low": "chunks/vatglasses-vg-uz.low.15a29ac6d99b565e.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-V",
+      "sourceId": "vatglasses",
+      "region": "VG-V",
+      "featureCount": 14,
+      "details": {
+        "high": "chunks/vatglasses-vg-v.high.d5009f9b86c153b9.json",
+        "medium": "chunks/vatglasses-vg-v.medium.b9ce58b7c1a622b5.json",
+        "low": "chunks/vatglasses-vg-v.low.4e2a596aeb159056.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-VC_VR",
+      "sourceId": "vatglasses",
+      "region": "VG-VC_VR",
+      "featureCount": 67,
+      "details": {
+        "high": "chunks/vatglasses-vg-vc-vr.high.63cf9b7c5c2af1e3.json",
+        "medium": "chunks/vatglasses-vg-vc-vr.medium.12b8b323845db552.json",
+        "low": "chunks/vatglasses-vg-vc-vr.low.cc5877a5da4f1ba0.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-VD_VL_VV",
+      "sourceId": "vatglasses",
+      "region": "VG-VD_VL_VV",
+      "featureCount": 203,
+      "details": {
+        "high": "chunks/vatglasses-vg-vd-vl-vv.high.daa8191897b0f8d6.json",
+        "medium": "chunks/vatglasses-vg-vd-vl-vv.medium.05fc304f91a8f477.json",
+        "low": "chunks/vatglasses-vg-vd-vl-vv.low.631b4a43d8ddc3da.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-VH_VM",
+      "sourceId": "vatglasses",
+      "region": "VG-VH_VM",
+      "featureCount": 68,
+      "details": {
+        "high": "chunks/vatglasses-vg-vh-vm.high.bd0977820a3f6b74.json",
+        "medium": "chunks/vatglasses-vg-vh-vm.medium.45a529c9fc1518de.json",
+        "low": "chunks/vatglasses-vg-vh-vm.low.02261c18d54c95f6.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-VT",
+      "sourceId": "vatglasses",
+      "region": "VG-VT",
+      "featureCount": 250,
+      "details": {
+        "high": "chunks/vatglasses-vg-vt.high.105fd8ccf174d275.json",
+        "medium": "chunks/vatglasses-vg-vt.medium.cd80cd632a8022c9.json",
+        "low": "chunks/vatglasses-vg-vt.low.a6cde370090afc70.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-VY",
+      "sourceId": "vatglasses",
+      "region": "VG-VY",
+      "featureCount": 38,
+      "details": {
+        "high": "chunks/vatglasses-vg-vy.high.652f4e393bc1f06e.json",
+        "medium": "chunks/vatglasses-vg-vy.medium.33925b92595db020.json",
+        "low": "chunks/vatglasses-vg-vy.low.11fde1fa27b28328.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-WB",
+      "sourceId": "vatglasses",
+      "region": "VG-WB",
+      "featureCount": 80,
+      "details": {
+        "high": "chunks/vatglasses-vg-wb.high.8fb9c504c7a8a4a3.json",
+        "medium": "chunks/vatglasses-vg-wb.medium.5dd59896b79c5bcd.json",
+        "low": "chunks/vatglasses-vg-wb.low.2079837fabe00265.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-WI",
+      "sourceId": "vatglasses",
+      "region": "VG-WI",
+      "featureCount": 103,
+      "details": {
+        "high": "chunks/vatglasses-vg-wi.high.0b2553e2611ca2f4.json",
+        "medium": "chunks/vatglasses-vg-wi.medium.685bd7d635a91971.json",
+        "low": "chunks/vatglasses-vg-wi.low.596a38ba8c10173d.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-WM",
+      "sourceId": "vatglasses",
+      "region": "VG-WM",
+      "featureCount": 115,
+      "details": {
+        "high": "chunks/vatglasses-vg-wm.high.408982d89bc74c51.json",
+        "medium": "chunks/vatglasses-vg-wm.medium.e988bb0e4b0c350a.json",
+        "low": "chunks/vatglasses-vg-wm.low.8ae2f26328bdc2c8.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-WS",
+      "sourceId": "vatglasses",
+      "region": "VG-WS",
+      "featureCount": 45,
+      "details": {
+        "high": "chunks/vatglasses-vg-ws.high.e392cec2a9d23d45.json",
+        "medium": "chunks/vatglasses-vg-ws.medium.1594e23070594afb.json",
+        "low": "chunks/vatglasses-vg-ws.low.8b87fbabe5e79608.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-Y_AG_AN",
+      "sourceId": "vatglasses",
+      "region": "VG-Y_AG_AN",
+      "featureCount": 14,
+      "details": {
+        "high": "chunks/vatglasses-vg-y-ag-an.high.34a8cbe3e3bd3ecf.json",
+        "medium": "chunks/vatglasses-vg-y-ag-an.medium.50d5c19f8a12519d.json",
+        "low": "chunks/vatglasses-vg-y-ag-an.low.a97e24e5d50a66d1.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-Z",
+      "sourceId": "vatglasses",
+      "region": "VG-Z",
+      "featureCount": 427,
+      "details": {
+        "high": "chunks/vatglasses-vg-z.high.ce04070aed484a5c.json",
+        "medium": "chunks/vatglasses-vg-z.medium.519c14f80ae502f8.json",
+        "low": "chunks/vatglasses-vg-z.low.be15531570f93892.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-ZAB",
+      "sourceId": "vatglasses",
+      "region": "VG-ZAB",
+      "featureCount": 309,
+      "details": {
+        "high": "chunks/vatglasses-vg-zab.high.6f7aa0caf947d368.json",
+        "medium": "chunks/vatglasses-vg-zab.medium.7176698e8ad91d6d.json",
+        "low": "chunks/vatglasses-vg-zab.low.55dc34bf57c00205.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-ZAK",
+      "sourceId": "vatglasses",
+      "region": "VG-ZAK",
+      "featureCount": 32,
+      "details": {
+        "high": "chunks/vatglasses-vg-zak.high.a233a7030a164b45.json",
+        "medium": "chunks/vatglasses-vg-zak.medium.7b732a985ca4db65.json",
+        "low": "chunks/vatglasses-vg-zak.low.d3e7c8c1177051be.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-ZAU",
+      "sourceId": "vatglasses",
+      "region": "VG-ZAU",
+      "featureCount": 58,
+      "details": {
+        "high": "chunks/vatglasses-vg-zau.high.bbef9342bcb86238.json",
+        "medium": "chunks/vatglasses-vg-zau.medium.04d34f59edfa6fbc.json",
+        "low": "chunks/vatglasses-vg-zau.low.b059256b442447bf.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-ZEG",
+      "sourceId": "vatglasses",
+      "region": "VG-ZEG",
+      "featureCount": 62,
+      "details": {
+        "high": "chunks/vatglasses-vg-zeg.high.b5af5fef754f8cb6.json",
+        "medium": "chunks/vatglasses-vg-zeg.medium.a7f6aecc92dce71e.json",
+        "low": "chunks/vatglasses-vg-zeg.low.91b749009152bbee.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-ZHN",
+      "sourceId": "vatglasses",
+      "region": "VG-ZHN",
+      "featureCount": 52,
+      "details": {
+        "high": "chunks/vatglasses-vg-zhn.high.3c0bfbae795c4947.json",
+        "medium": "chunks/vatglasses-vg-zhn.medium.a52b84a0feb60050.json",
+        "low": "chunks/vatglasses-vg-zhn.low.b4c1099245542922.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-ZHU",
+      "sourceId": "vatglasses",
+      "region": "VG-ZHU",
+      "featureCount": 143,
+      "details": {
+        "high": "chunks/vatglasses-vg-zhu.high.5c4cc9ca64db76a0.json",
+        "medium": "chunks/vatglasses-vg-zhu.medium.490910cac692e230.json",
+        "low": "chunks/vatglasses-vg-zhu.low.ea168648575427a2.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-ZJX",
+      "sourceId": "vatglasses",
+      "region": "VG-ZJX",
+      "featureCount": 114,
+      "details": {
+        "high": "chunks/vatglasses-vg-zjx.high.a25a2e02b07559eb.json",
+        "medium": "chunks/vatglasses-vg-zjx.medium.6dc7c0330a4cfaa0.json",
+        "low": "chunks/vatglasses-vg-zjx.low.d2634db0e5fee5bd.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-ZLC",
+      "sourceId": "vatglasses",
+      "region": "VG-ZLC",
+      "featureCount": 192,
+      "details": {
+        "high": "chunks/vatglasses-vg-zlc.high.c7581a852992effd.json",
+        "medium": "chunks/vatglasses-vg-zlc.medium.20dabc879137e5d8.json",
+        "low": "chunks/vatglasses-vg-zlc.low.ce20b71c00c29952.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-ZM",
+      "sourceId": "vatglasses",
+      "region": "VG-ZM",
+      "featureCount": 42,
+      "details": {
+        "high": "chunks/vatglasses-vg-zm.high.3c05d3d333bda472.json",
+        "medium": "chunks/vatglasses-vg-zm.medium.8e696c9037eb3afa.json",
+        "low": "chunks/vatglasses-vg-zm.low.d3579d11d715930a.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-ZMA",
+      "sourceId": "vatglasses",
+      "region": "VG-ZMA",
+      "featureCount": 53,
+      "details": {
+        "high": "chunks/vatglasses-vg-zma.high.76b4e0e3e8b84b98.json",
+        "medium": "chunks/vatglasses-vg-zma.medium.87055eabef2fb66b.json",
+        "low": "chunks/vatglasses-vg-zma.low.0e3e62682f9da565.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-ZNY",
+      "sourceId": "vatglasses",
+      "region": "VG-ZNY",
+      "featureCount": 37,
+      "details": {
+        "high": "chunks/vatglasses-vg-zny.high.db51ed30e615278d.json",
+        "medium": "chunks/vatglasses-vg-zny.medium.43c02ee2c0299e55.json",
+        "low": "chunks/vatglasses-vg-zny.low.a04237233a4328d1.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-ZOA",
+      "sourceId": "vatglasses",
+      "region": "VG-ZOA",
+      "featureCount": 349,
+      "details": {
+        "high": "chunks/vatglasses-vg-zoa.high.1d2e7822a16fa34a.json",
+        "medium": "chunks/vatglasses-vg-zoa.medium.97f266f1f14d56c5.json",
+        "low": "chunks/vatglasses-vg-zoa.low.ce7b9e2472a0cb80.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-ZOB",
+      "sourceId": "vatglasses",
+      "region": "VG-ZOB",
+      "featureCount": 69,
+      "details": {
+        "high": "chunks/vatglasses-vg-zob.high.95a6bc99ba858f6d.json",
+        "medium": "chunks/vatglasses-vg-zob.medium.f1ec287328f8618d.json",
+        "low": "chunks/vatglasses-vg-zob.low.99c0ccc42990efd1.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-ZQM_ZQX",
+      "sourceId": "vatglasses",
+      "region": "VG-ZQM_ZQX",
+      "featureCount": 108,
+      "details": {
+        "high": "chunks/vatglasses-vg-zqm-zqx.high.37d49e27e2845b4f.json",
+        "medium": "chunks/vatglasses-vg-zqm-zqx.medium.01e50bbea06f7122.json",
+        "low": "chunks/vatglasses-vg-zqm-zqx.low.b5d1a16f26f0a028.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-ZSE",
+      "sourceId": "vatglasses",
+      "region": "VG-ZSE",
+      "featureCount": 62,
+      "details": {
+        "high": "chunks/vatglasses-vg-zse.high.164afea05f52f50a.json",
+        "medium": "chunks/vatglasses-vg-zse.medium.2a3d664bfdb389bb.json",
+        "low": "chunks/vatglasses-vg-zse.low.22617477042e3715.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-ZSU",
+      "sourceId": "vatglasses",
+      "region": "VG-ZSU",
+      "featureCount": 47,
+      "details": {
+        "high": "chunks/vatglasses-vg-zsu.high.d41c92a10d0c7d91.json",
+        "medium": "chunks/vatglasses-vg-zsu.medium.90a206cb9f76f3fd.json",
+        "low": "chunks/vatglasses-vg-zsu.low.cbe9a7fff705cc20.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-ZUA",
+      "sourceId": "vatglasses",
+      "region": "VG-ZUA",
+      "featureCount": 4,
+      "details": {
+        "high": "chunks/vatglasses-vg-zua.high.84815953f70dbc0f.json",
+        "medium": "chunks/vatglasses-vg-zua.medium.f8d8393939a78ef3.json",
+        "low": "chunks/vatglasses-vg-zua.low.ed880a8404c594a7.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-ZUL",
+      "sourceId": "vatglasses",
+      "region": "VG-ZUL",
+      "featureCount": 141,
+      "details": {
+        "high": "chunks/vatglasses-vg-zul.high.666be8904af45d6c.json",
+        "medium": "chunks/vatglasses-vg-zul.medium.ee5d2c830ac6f64a.json",
+        "low": "chunks/vatglasses-vg-zul.low.5a3328e39556facc.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-ZVR",
+      "sourceId": "vatglasses",
+      "region": "VG-ZVR",
+      "featureCount": 99,
+      "details": {
+        "high": "chunks/vatglasses-vg-zvr.high.ed7f5cef40eac8a1.json",
+        "medium": "chunks/vatglasses-vg-zvr.medium.5b5e1902d4219193.json",
+        "low": "chunks/vatglasses-vg-zvr.low.5b4cfb91531475b1.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-ZWG",
+      "sourceId": "vatglasses",
+      "region": "VG-ZWG",
+      "featureCount": 54,
+      "details": {
+        "high": "chunks/vatglasses-vg-zwg.high.0bbf112522ff7be4.json",
+        "medium": "chunks/vatglasses-vg-zwg.medium.d2ed815844190ffd.json",
+        "low": "chunks/vatglasses-vg-zwg.low.7a398b303a9a3db3.json"
+      }
+    },
+    {
+      "id": "vatglasses:VG-ZYZ",
+      "sourceId": "vatglasses",
+      "region": "VG-ZYZ",
+      "featureCount": 210,
+      "details": {
+        "high": "chunks/vatglasses-vg-zyz.high.8fb9b65f2b1fcb74.json",
+        "medium": "chunks/vatglasses-vg-zyz.medium.c7e6c2f0be45f389.json",
+        "low": "chunks/vatglasses-vg-zyz.low.840f6d112cea68f3.json"
+      }
+    },
+    {
+      "id": "vatspy:AMAS",
+      "sourceId": "vatspy",
+      "region": "AMAS",
+      "featureCount": 131,
+      "details": {
+        "high": "chunks/vatspy-amas.high.ffe00c297e6ce70b.json",
+        "medium": "chunks/vatspy-amas.medium.df2e74cab8b70d0c.json",
+        "low": "chunks/vatspy-amas.low.081bede411a33c30.json"
+      }
+    },
+    {
+      "id": "vatspy:APAC",
+      "sourceId": "vatspy",
+      "region": "APAC",
+      "featureCount": 363,
+      "details": {
+        "high": "chunks/vatspy-apac.high.5834a95fa1b134e0.json",
+        "medium": "chunks/vatspy-apac.medium.1a91b79c6117dc09.json",
+        "low": "chunks/vatspy-apac.low.838a5fe234a9c17f.json"
+      }
+    },
+    {
+      "id": "vatspy:EMEA",
+      "sourceId": "vatspy",
+      "region": "EMEA",
+      "featureCount": 595,
+      "details": {
+        "high": "chunks/vatspy-emea.high.abfcf887caba5c68.json",
+        "medium": "chunks/vatspy-emea.medium.abbe84e4b39d1c72.json",
+        "low": "chunks/vatspy-emea.low.571fa7da87d6b89f.json"
+      }
+    },
+    {
+      "id": "vatspy:GLOBAL",
+      "sourceId": "vatspy",
+      "region": "GLOBAL",
+      "featureCount": 1,
+      "details": {
+        "high": "chunks/vatspy-global.high.3cda81134e741d5a.json",
+        "medium": "chunks/vatspy-global.medium.c36c5c6016703002.json",
+        "low": "chunks/vatspy-global.low.c36c5c6016703002.json"
+      }
+    },
+    {
+      "id": "vatspy:VATSSA",
+      "sourceId": "vatspy",
+      "region": "VATSSA",
+      "featureCount": 1,
+      "details": {
+        "high": "chunks/vatspy-vatssa.high.efbe9509b3c59072.json",
+        "medium": "chunks/vatspy-vatssa.medium.2aa6fbf77c6f50ff.json",
+        "low": "chunks/vatspy-vatssa.low.1b0b85f073420ace.json"
+      }
+    }
+  ],
+  "attributions": [
+    {
+      "sourceId": "vatspy",
+      "label": "VATSpy Data Project - modified for AVL Network",
+      "url": "https://github.com/vatsimnetwork/vatspy-data-project.git",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "permission": "license"
+    },
+    {
+      "sourceId": "simaware",
+      "label": "SimAware TRACON Project - modified for AVL Network",
+      "url": "https://github.com/vatsimnetwork/simaware-tracon-project.git",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "permission": "license"
+    },
+    {
+      "sourceId": "vatglasses",
+      "label": "VATGlasses Data Project - modified for AVL Network",
+      "url": "https://github.com/lennycolton/vatglasses-data.git",
+      "license": "COMMERCIAL-PERMISSION",
+      "licenseUrl": "https://github.com/lennycolton/vatglasses-data/blob/main/LICENSE",
+      "permission": "commercial-permission"
+    }
+  ],
+  "sources": [
+    {
+      "id": "vatspy",
+      "name": "VATSpy Data Project",
+      "repository": "https://github.com/vatsimnetwork/vatspy-data-project.git",
+      "revision": "2006fa917fe0f5d87fcbce5664ddc075b374cd1e",
+      "priority": 100,
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "commercialRedistribution": true,
+      "permission": "license",
+      "modified": true
+    },
+    {
+      "id": "simaware",
+      "name": "SimAware TRACON Project",
+      "repository": "https://github.com/vatsimnetwork/simaware-tracon-project.git",
+      "revision": "8f85c10b1fefc572f00c992303b59953af8ec1ad",
+      "priority": 200,
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "commercialRedistribution": true,
+      "permission": "license",
+      "modified": true
+    },
+    {
+      "id": "vatglasses",
+      "name": "VATGlasses Data Project",
+      "repository": "https://github.com/lennycolton/vatglasses-data.git",
+      "revision": "d95c410f1c9102c8d766866fa2cfc124c517942e",
+      "priority": 300,
+      "license": "COMMERCIAL-PERMISSION",
+      "licenseUrl": "https://github.com/lennycolton/vatglasses-data/blob/main/LICENSE",
+      "commercialRedistribution": true,
+      "permission": "commercial-permission",
+      "modified": true
+    }
+  ]
+}

@@ -1,0 +1,177 @@
+{
+	admin 127.0.0.1:2019
+	servers {
+		protocols h1 h2
+		max_header_size 32KB
+	}
+	log default {
+		output stdout
+		format json
+	}
+}
+
+(security_headers) {
+	header {
+		-Server
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(), geolocation=(), microphone=()"
+		Cross-Origin-Opener-Policy "same-origin"
+		Cross-Origin-Resource-Policy "same-site"
+		X-Permitted-Cross-Domain-Policies "none"
+		Origin-Agent-Cluster "?1"
+		X-DNS-Prefetch-Control "off"
+	}
+}
+
+(site_reverse_proxy) {
+	import security_headers
+	encode zstd gzip
+	log {
+		output stdout
+		format filter {
+			wrap json
+			fields {
+				request>headers>X-Avl-Origin-Verify delete
+				request>headers>Cloudfront-Viewer-Address delete
+				request>headers>X-Forwarded-For delete
+				request>headers>Authorization delete
+				request>headers>Cookie delete
+			}
+		}
+	}
+	@sensitive_auth_pages path /verify-email* /reset-password* /tr/verify-email* /tr/reset-password*
+	log_skip @sensitive_auth_pages
+	request_body {
+		max_size 4MB
+	}
+	reverse_proxy app:3000 {
+		header_up X-AVL-Client-IP {http.request.header.CloudFront-Viewer-Address}
+		header_up X-Real-IP {http.request.header.CloudFront-Viewer-Address}
+		transport http {
+			dial_timeout 5s
+			response_header_timeout 20s
+		}
+	}
+}
+
+(api_reverse_proxy) {
+	import security_headers
+	header Content-Security-Policy "default-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+	log {
+		output stdout
+		format filter {
+			wrap json
+			fields {
+				request>headers>X-Avl-Origin-Verify delete
+				request>headers>Cloudfront-Viewer-Address delete
+				request>headers>X-Forwarded-For delete
+				request>headers>Authorization delete
+				request>headers>Cookie delete
+			}
+		}
+	}
+
+	@api_edge_bypass {
+		expression "'{$AVL_EDGE_GUARD_ENABLED}' == 'true'"
+		not header X-AVL-Origin-Verify {$AVL_ORIGIN_VERIFY_SECRET}
+		not header X-AVL-Origin-Verify {$AVL_ORIGIN_VERIFY_PREVIOUS_SECRET}
+	}
+	handle @api_edge_bypass {
+		respond "Forbidden" 403
+	}
+
+	handle /ws {
+		reverse_proxy realtime:3001 {
+			header_up X-AVL-Client-IP {http.request.header.CloudFront-Viewer-Address}
+			header_up X-Real-IP {http.request.header.CloudFront-Viewer-Address}
+			transport http {
+				dial_timeout 5s
+			}
+		}
+	}
+
+	handle /api/* {
+		request_body {
+			max_size 4MB
+		}
+		reverse_proxy app:3000 {
+			header_up X-AVL-Client-IP {http.request.header.CloudFront-Viewer-Address}
+			header_up X-Real-IP {http.request.header.CloudFront-Viewer-Address}
+			transport http {
+				dial_timeout 5s
+				response_header_timeout 20s
+			}
+		}
+	}
+
+	handle {
+		respond "Not Found" 404
+	}
+}
+
+aviation-lounge.com {
+	@public_site_edge_bypass {
+		expression "'{$AVL_EDGE_GUARD_ENABLED}' == 'true'"
+		not header X-AVL-Origin-Verify {$AVL_ORIGIN_VERIFY_SECRET}
+		not header X-AVL-Origin-Verify {$AVL_ORIGIN_VERIFY_PREVIOUS_SECRET}
+	}
+	handle @public_site_edge_bypass {
+		header Content-Security-Policy "default-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+		respond "Forbidden" 403
+	}
+	import site_reverse_proxy
+}
+
+{$AVL_SITE_ORIGIN_ADDRESS:http://127.0.0.1:9081} {
+	@site_origin_edge_bypass {
+		expression "'{$AVL_EDGE_GUARD_ENABLED}' == 'true'"
+		not header X-AVL-Origin-Verify {$AVL_ORIGIN_VERIFY_SECRET}
+		not header X-AVL-Origin-Verify {$AVL_ORIGIN_VERIFY_PREVIOUS_SECRET}
+	}
+	handle @site_origin_edge_bypass {
+		header Content-Security-Policy "default-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+		respond "Forbidden" 403
+	}
+	import site_reverse_proxy
+}
+
+api.aviation-lounge.com {
+	import api_reverse_proxy
+}
+
+{$AVL_API_ORIGIN_ADDRESS:http://127.0.0.1:9082} {
+	import api_reverse_proxy
+}
+
+downloads-test.aviation-lounge.com {
+	import security_headers
+
+	root * /srv/avlpilot-test
+
+	@update_metadata path /avlpilot/latest.yml /avlpilot/velopack/releases.win.json /avlpilot/velopack/assets.win.json /avlpilot/velopack/RELEASES /avlxpilot/velopack/releases.win.json /avlxpilot/velopack/assets.win.json /avlxpilot/velopack/RELEASES /avlxpilot/velopack/releases.test-win-x64.json /avlxpilot/velopack/assets.test-win-x64.json /avlxpilot/velopack/RELEASES-test-win-x64
+	header @update_metadata {
+		Cache-Control "no-store, no-cache, must-revalidate, max-age=0"
+		Pragma "no-cache"
+		Expires "0"
+	}
+
+	@versioned_artifacts path_regexp versioned ^/avlpilot/AVLpilot-Setup-[0-9A-Za-z.-]+\.exe(?:\.blockmap)?$
+	header @versioned_artifacts {
+		Cache-Control "public, max-age=31536000, immutable"
+	}
+
+	@velopack_artifacts path_regexp velopack ^/(?:avlpilot/velopack/(?:AVLpilot-Velopack-Setup-[0-9A-Za-z.-]+\.exe|com\.aviation-lounge\.avlpilot-[0-9A-Za-z.-]+-(?:full|delta)\.nupkg)|avlxpilot/velopack/(?:AVLxPilot-Velopack-Setup-[0-9A-Za-z.-]+\.exe|com\.aviation-lounge\.avlxpilot-[0-9A-Za-z.-]+-(?:full|delta)\.nupkg))$
+	header @velopack_artifacts {
+		Cache-Control "public, max-age=31536000, immutable"
+	}
+
+	header {
+		Accept-Ranges "bytes"
+		X-Robots-Tag "noindex, nofollow, noarchive"
+	}
+
+	file_server
+}

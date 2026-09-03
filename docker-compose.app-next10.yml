@@ -1,0 +1,6 @@
+services:
+  app_next10:
+    extends:
+      file: docker-compose.prod.yml
+      service: app
+    image: avl-network-app:1.9.17

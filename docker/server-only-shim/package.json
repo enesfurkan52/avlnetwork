@@ -1,0 +1,5 @@
+{
+  "name": "server-only",
+  "private": true,
+  "main": "index.js"
+}

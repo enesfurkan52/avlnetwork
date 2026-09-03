@@ -1,0 +1,16 @@
+[Unit]
+Description=Export and retain AVL Network account-security audit data
+After=docker.service network-online.target
+Requires=docker.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/ubuntu/avl-network
+UMask=0077
+Nice=10
+IOSchedulingClass=idle
+ExecStart=/usr/bin/docker compose --env-file .env.production -f docker-compose.prod.yml --profile tools run --rm migration node --import tsx scripts/account-security-maintenance.ts
+
+[Install]
+WantedBy=multi-user.target

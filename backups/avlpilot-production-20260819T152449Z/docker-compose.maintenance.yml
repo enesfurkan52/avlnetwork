@@ -1,0 +1,5 @@
+services:
+  caddy:
+    volumes:
+      - ./Caddyfile.maintenance:/etc/caddy/Caddyfile:ro
+      - /var/www/avlpilot-test:/srv/avlpilot-test:ro

@@ -1,0 +1,58 @@
+syntax = "proto3";
+
+package avl.voice.router.v1;
+
+service VoiceRouter {
+  rpc Health(HealthRequest) returns (HealthReply);
+  rpc RegisterEndpoint(RegisterEndpointRequest) returns (Ack);
+  rpc SetEndpointPreferences(SetEndpointPreferencesRequest) returns (Ack);
+  rpc UnregisterEndpoint(UnregisterEndpointRequest) returns (Ack);
+  rpc BeginTransmission(BeginTransmissionRequest) returns (Ack);
+  rpc UpdateRoutes(UpdateRoutesRequest) returns (Ack);
+  rpc EndTransmission(EndTransmissionRequest) returns (Ack);
+}
+
+message HealthRequest {}
+message HealthReply { bool ready = 1; }
+message Ack { bool accepted = 1; string error_code = 2; }
+
+message RegisterEndpointRequest {
+  string voice_id = 1;
+  string room_name = 2;
+  string livekit_url = 3;
+  string router_token = 4;
+  string owner_id = 5;
+  float mic_gain = 6;
+  float receive_volume = 7;
+  float dsp_intensity = 8;
+}
+message SetEndpointPreferencesRequest {
+  string voice_id = 1;
+  string owner_id = 2;
+  float mic_gain = 3;
+  float receive_volume = 4;
+  float dsp_intensity = 5;
+}
+
+message UnregisterEndpointRequest { string voice_id = 1; string owner_id = 2; }
+
+message ReceiverRoute {
+  string receiver_voice_id = 1;
+  float quality = 2;
+  float distance_nm = 3;
+}
+
+message BeginTransmissionRequest {
+  string tx_id = 1;
+  string sender_voice_id = 2;
+  uint32 channel = 3;
+  repeated ReceiverRoute routes = 4;
+}
+
+message UpdateRoutesRequest {
+  string tx_id = 1;
+  uint32 channel = 2;
+  repeated ReceiverRoute routes = 3;
+}
+
+message EndTransmissionRequest { string tx_id = 1; string reason = 2; }

@@ -1,0 +1,255 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: AVL Network CloudFront and WAF edge protection for the site and API.
+
+Parameters:
+  AcmCertificateArn:
+    Type: String
+    Description: ACM certificate ARN in us-east-1 covering both public aliases.
+  SiteOriginDomainName:
+    Type: String
+    Description: Dedicated origin hostname for the AVL Network web application.
+  ApiOriginDomainName:
+    Type: String
+    Description: Dedicated origin hostname for the AVL Network API and WebSocket service.
+  OriginVerifyHeaderValue:
+    Type: String
+    NoEcho: true
+    MinLength: 32
+    Description: Random value checked by Caddy to reject direct origin traffic.
+  RateLimitPerFiveMinutes:
+    Type: Number
+    Default: 1200
+    MinValue: 100
+    Description: WAF per-IP request limit over a five-minute evaluation window.
+  CloudFrontAccessLogBucketDomainName:
+    Type: String
+    Description: S3 bucket regional domain name used for CloudFront standard access logs.
+  WebAclLogDestinationArn:
+    Type: String
+    Description: ARN of an aws-waf-logs-* CloudWatch Logs log group in us-east-1.
+
+Resources:
+  EdgeWebAcl:
+    Type: AWS::WAFv2::WebACL
+    Properties:
+      Name: avl-network-edge
+      Scope: CLOUDFRONT
+      DefaultAction:
+        Allow: {}
+      VisibilityConfig:
+        CloudWatchMetricsEnabled: true
+        MetricName: avl-network-edge
+        SampledRequestsEnabled: true
+      Rules:
+        - Name: aws-ip-reputation
+          Priority: 0
+          OverrideAction:
+            None: {}
+          Statement:
+            ManagedRuleGroupStatement:
+              VendorName: AWS
+              Name: AWSManagedRulesAmazonIpReputationList
+          VisibilityConfig:
+            CloudWatchMetricsEnabled: true
+            MetricName: avl-ip-reputation
+            SampledRequestsEnabled: true
+
+        - Name: aws-known-bad-inputs
+          Priority: 1
+          OverrideAction:
+            None: {}
+          Statement:
+            ManagedRuleGroupStatement:
+              VendorName: AWS
+              Name: AWSManagedRulesKnownBadInputsRuleSet
+          VisibilityConfig:
+            CloudWatchMetricsEnabled: true
+            MetricName: avl-known-bad-inputs
+            SampledRequestsEnabled: true
+        - Name: aws-sqli
+          Priority: 2
+          OverrideAction:
+            None: {}
+          Statement:
+            ManagedRuleGroupStatement:
+              VendorName: AWS
+              Name: AWSManagedRulesSQLiRuleSet
+          VisibilityConfig:
+            CloudWatchMetricsEnabled: true
+            MetricName: avl-sqli
+            SampledRequestsEnabled: true
+        - Name: aws-common
+          Priority: 3
+          OverrideAction:
+            None: {}
+          Statement:
+            ManagedRuleGroupStatement:
+              VendorName: AWS
+              Name: AWSManagedRulesCommonRuleSet
+              ExcludedRules:
+                - Name: SizeRestrictions_BODY
+              ScopeDownStatement:
+                NotStatement:
+                  Statement:
+                    ByteMatchStatement:
+                      FieldToMatch:
+                        UriPath: {}
+                      PositionalConstraint: EXACTLY
+                      SearchString: /ws
+                      TextTransformations:
+                        - Priority: 0
+                          Type: NONE
+          VisibilityConfig:
+            CloudWatchMetricsEnabled: true
+            MetricName: avl-common
+            SampledRequestsEnabled: true
+        - Name: per-ip-rate-limit
+          Priority: 10
+          Action:
+            Block: {}
+          Statement:
+            RateBasedStatement:
+              AggregateKeyType: IP
+              Limit: !Ref RateLimitPerFiveMinutes
+          VisibilityConfig:
+            CloudWatchMetricsEnabled: true
+            MetricName: avl-rate-limit
+            SampledRequestsEnabled: true
+
+  EdgeWebAclLogging:
+    Type: AWS::WAFv2::LoggingConfiguration
+    Properties:
+      ResourceArn: !GetAtt EdgeWebAcl.Arn
+      LogDestinationConfigs:
+        - !Ref WebAclLogDestinationArn
+      RedactedFields:
+        - SingleHeader:
+            Name: authorization
+        - SingleHeader:
+            Name: cookie
+        - SingleHeader:
+            Name: x-avl-origin-verify
+        - SingleHeader:
+            Name: x-avl-client-signature
+
+  SiteDistribution:
+    Type: AWS::CloudFront::Distribution
+    Properties:
+      DistributionConfig:
+        Aliases:
+          - aviation-lounge.com
+        Enabled: true
+        HttpVersion: http2and3
+        IPV6Enabled: true
+        PriceClass: PriceClass_100
+        WebACLId: !GetAtt EdgeWebAcl.Arn
+        Logging:
+          Bucket: !Ref CloudFrontAccessLogBucketDomainName
+          IncludeCookies: false
+          Prefix: site/
+        Origins:
+          - Id: site-origin
+            DomainName: !Ref SiteOriginDomainName
+            OriginCustomHeaders:
+              - HeaderName: X-AVL-Origin-Verify
+                HeaderValue: !Ref OriginVerifyHeaderValue
+            CustomOriginConfig:
+              OriginProtocolPolicy: https-only
+              OriginSSLProtocols:
+                - TLSv1.2
+        DefaultCacheBehavior:
+          TargetOriginId: site-origin
+          ViewerProtocolPolicy: redirect-to-https
+          AllowedMethods:
+            - DELETE
+            - GET
+            - HEAD
+            - OPTIONS
+            - PATCH
+            - POST
+            - PUT
+          CachedMethods:
+            - GET
+            - HEAD
+          Compress: true
+          CachePolicyId: 4135ea2d-6df8-44a3-9df3-4b5a84be39ad
+          OriginRequestPolicyId: b689b0a8-53d0-40ab-baf2-68738e2966ac
+          ResponseHeadersPolicyId: 67f7725c-6f97-4210-82d7-5512b31e9d03
+        CacheBehaviors:
+          - PathPattern: /_next/static/*
+            TargetOriginId: site-origin
+            ViewerProtocolPolicy: redirect-to-https
+            AllowedMethods:
+              - GET
+              - HEAD
+              - OPTIONS
+            CachedMethods:
+              - GET
+              - HEAD
+            Compress: true
+            CachePolicyId: 658327ea-f89d-4fab-a63d-7e88639e58f6
+            ResponseHeadersPolicyId: 67f7725c-6f97-4210-82d7-5512b31e9d03
+        ViewerCertificate:
+          AcmCertificateArn: !Ref AcmCertificateArn
+          MinimumProtocolVersion: TLSv1.2_2021
+          SslSupportMethod: sni-only
+
+  ApiDistribution:
+    Type: AWS::CloudFront::Distribution
+    Properties:
+      DistributionConfig:
+        Aliases:
+          - api.aviation-lounge.com
+        Enabled: true
+        HttpVersion: http2and3
+        IPV6Enabled: true
+        PriceClass: PriceClass_100
+        WebACLId: !GetAtt EdgeWebAcl.Arn
+        Logging:
+          Bucket: !Ref CloudFrontAccessLogBucketDomainName
+          IncludeCookies: false
+          Prefix: api/
+        Origins:
+          - Id: api-origin
+            DomainName: !Ref ApiOriginDomainName
+            OriginCustomHeaders:
+              - HeaderName: X-AVL-Origin-Verify
+                HeaderValue: !Ref OriginVerifyHeaderValue
+            CustomOriginConfig:
+              OriginProtocolPolicy: https-only
+              OriginSSLProtocols:
+                - TLSv1.2
+        DefaultCacheBehavior:
+          TargetOriginId: api-origin
+          ViewerProtocolPolicy: https-only
+          AllowedMethods:
+            - DELETE
+            - GET
+            - HEAD
+            - OPTIONS
+            - PATCH
+            - POST
+            - PUT
+          CachedMethods:
+            - GET
+            - HEAD
+          Compress: true
+          CachePolicyId: 4135ea2d-6df8-44a3-9df3-4b5a84be39ad
+          OriginRequestPolicyId: b689b0a8-53d0-40ab-baf2-68738e2966ac
+          ResponseHeadersPolicyId: 67f7725c-6f97-4210-82d7-5512b31e9d03
+        ViewerCertificate:
+          AcmCertificateArn: !Ref AcmCertificateArn
+          MinimumProtocolVersion: TLSv1.2_2021
+          SslSupportMethod: sni-only
+
+Outputs:
+  WebAclArn:
+    Value: !GetAtt EdgeWebAcl.Arn
+  SiteDistributionId:
+    Value: !Ref SiteDistribution
+  SiteDistributionDomainName:
+    Value: !GetAtt SiteDistribution.DomainName
+  ApiDistributionId:
+    Value: !Ref ApiDistribution
+  ApiDistributionDomainName:
+    Value: !GetAtt ApiDistribution.DomainName

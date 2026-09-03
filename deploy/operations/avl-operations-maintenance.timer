@@ -1,0 +1,11 @@
+[Unit]
+Description=Run AVL Network operations maintenance hourly
+
+[Timer]
+OnCalendar=hourly
+Persistent=true
+RandomizedDelaySec=300
+Unit=avl-operations-maintenance.service
+
+[Install]
+WantedBy=timers.target

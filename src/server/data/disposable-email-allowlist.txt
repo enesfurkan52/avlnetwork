@@ -1,0 +1,2 @@
+# Domains incorrectly present in the upstream list may be reviewed and added
+# here. One normalized domain per line; additions require a security review.

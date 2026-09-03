@@ -1,0 +1,19 @@
+{
+  "repository": "https://github.com/disposable/disposable-email-domains",
+  "commit": "4748720112cd43e760a251f9bd078b295c1293c7",
+  "generatedAt": "2026-07-28T12:28:53.329Z",
+  "domainCount": 74655,
+  "combinedSha256": "c857a59d5caadeb1cb1cfec3dd6d2523ccff09cd581016de95bf0663995c1cc3",
+  "sources": [
+    {
+      "name": "domains.txt",
+      "url": "https://raw.githubusercontent.com/disposable/disposable-email-domains/4748720112cd43e760a251f9bd078b295c1293c7/domains.txt",
+      "sha256": "78a5cc269bbe8b2f4e70974b3d66c3dda6819293b254c29b22209d24011fa41b"
+    },
+    {
+      "name": "domains_mx.txt",
+      "url": "https://raw.githubusercontent.com/disposable/disposable-email-domains/4748720112cd43e760a251f9bd078b295c1293c7/domains_mx.txt",
+      "sha256": "b70c0c72506713c3834ec47a835b10e035dc2f796bceaab0a54fcb279e7bd0b2"
+    }
+  ]
+}

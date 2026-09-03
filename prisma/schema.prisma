@@ -1,0 +1,1188 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum AccountStatus {
+  PENDING
+  ACTIVE
+  SUSPENDED
+  DISABLED
+  DELETED
+}
+
+enum Simulator {
+  MSFS_2024
+  MSFS_2020
+  XPLANE_11
+  XPLANE_12
+  PREPAR3D_V6
+}
+
+enum SessionClientType {
+  WEB
+  AVLPILOT
+}
+
+enum AuditOutcome {
+  SUCCESS
+  FAILURE
+  DENIED
+}
+
+enum BanScope {
+  ACCOUNT
+  NETWORK
+}
+
+enum RefreshTokenStatus {
+  CURRENT
+  USED
+  REVOKED
+}
+
+enum FlightPlanStatus {
+  DRAFT
+  FILED
+  CANCELLED
+  COMPLETED
+  DIVERTED
+}
+
+enum UserRole {
+  PILOT
+  STAFF_ADMIN
+  SUPER_ADMIN
+  USER_ADMIN
+  CONTENT_EDITOR
+  SUPPORT_AGENT
+}
+
+enum PublicationStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+enum AnnouncementCategory {
+  NETWORK
+  CLIENT
+  OPERATIONS
+  MAINTENANCE
+  COMMUNITY
+}
+
+enum ReleaseChannel {
+  STABLE
+}
+
+enum FaqCategory {
+  ACCOUNT
+  PILOT_CLIENT
+  FLIGHT_OPERATIONS
+  RULES
+  TECHNICAL
+}
+
+enum SupportTicketType {
+  CONTACT
+  ISSUE
+}
+
+enum SupportTicketStatus {
+  OPEN
+  IN_PROGRESS
+  WAITING_USER
+  WAITING_STAFF
+  RESOLVED
+  CLOSED
+  MERGED
+}
+
+enum SupportTicketSeverity {
+  LOW
+  NORMAL
+  HIGH
+}
+
+enum NotificationCategory {
+  NETWORK_ANNOUNCEMENT
+  CLIENT_UPDATE
+  OPERATIONS_NOTICE
+  COMMUNITY
+  SUPPORT
+  ACCOUNT_SECURITY
+}
+
+enum NotificationSource {
+  ANNOUNCEMENT
+  CLIENT_RELEASE
+  SUPPORT_TICKET
+  ACCOUNT_REVIEW
+  SECURITY_EVENT
+}
+
+enum NotificationChannel {
+  IN_APP
+  EMAIL
+}
+
+enum NotificationImportance {
+  NORMAL
+  IMPORTANT
+  CRITICAL
+}
+
+enum TicketEventType {
+  CREATED
+  MESSAGE_ADDED
+  INTERNAL_NOTE_ADDED
+  STATUS_CHANGED
+  ASSIGNED
+  TAGGED
+  UNTAGGED
+  MERGED
+  REOPENED
+  RETENTION_HOLD_CHANGED
+}
+
+enum DeploymentStatus {
+  STARTED
+  HEALTHY
+  FAILED
+  ROLLED_BACK
+}
+
+enum RegistrationApplicationStatus {
+  PENDING_VERIFICATION
+  REVIEW_REQUIRED
+  ACTIVE
+  REJECTED
+  EXPIRED
+}
+
+enum RiskSignalFamily {
+  DEVICE
+  IDENTITY
+  NETWORK
+  VELOCITY
+}
+
+enum RiskSignalType {
+  WEB_DEVICE_KEY
+  AVLPILOT_DPOP_KEY
+  EMAIL_ALIAS
+  REAL_NAME
+  IP_EXACT
+  IP_PREFIX
+  DEVICE_BURST
+  IP_BURST
+  DEVICE_UNAVAILABLE
+}
+
+enum ReviewCaseStatus {
+  OPEN
+  RESOLVED
+  EXPIRED
+}
+
+enum ReviewDecision {
+  CLEAR_AND_ACTIVATE
+  REPLACE_EXISTING_ACCOUNT
+  REJECT_APPLICATION
+}
+
+enum BreakGlassStatus {
+  PENDING_REVIEW
+  CONFIRMED
+  OVERDUE
+}
+
+model User {
+  id                String        @id @default(cuid()) @db.VarChar(32)
+  email             String        @unique @db.VarChar(320)
+  passwordHash      String        @db.VarChar(512)
+  status            AccountStatus @default(PENDING)
+  emailVerifiedAt   DateTime?     @db.Timestamptz(3)
+  passwordChangedAt DateTime      @default(now()) @db.Timestamptz(3)
+  rulesAcceptedAt   DateTime      @db.Timestamptz(3)
+  createdAt         DateTime      @default(now()) @db.Timestamptz(3)
+  updatedAt         DateTime      @updatedAt @db.Timestamptz(3)
+  deletedAt         DateTime?     @db.Timestamptz(3)
+  role              UserRole      @default(PILOT)
+
+  profile                 PilotProfile?
+  sessions                Session[]
+  emailVerificationTokens EmailVerificationToken[]
+  passwordResetTokens     PasswordResetToken[]
+  auditLogs               AuditLog[]
+  bans                    Ban[]
+  flightPlans             FlightPlan[]
+  networkSessionRecords   NetworkSessionRecord[]
+  preference              UserPreference?
+  announcementReads       AnnouncementRead[]
+  notificationReads       NotificationRead[]
+  notificationsReceived   Notification[]            @relation("NotificationRecipient")
+  supportTickets          SupportTicket[]
+  announcementsCreated    Announcement[]            @relation("AnnouncementCreator")
+  announcementsUpdated    Announcement[]            @relation("AnnouncementUpdater")
+  releasesCreated         ClientRelease[]           @relation("ClientReleaseCreator")
+  releasesUpdated         ClientRelease[]           @relation("ClientReleaseUpdater")
+  faqsCreated             FaqArticle[]              @relation("FaqCreator")
+  faqsUpdated             FaqArticle[]              @relation("FaqUpdater")
+  ticketsAssigned         SupportTicket[]           @relation("TicketAssignee")
+  ticketMessages          TicketMessage[]
+  activatedRegistration   RegistrationApplication?  @relation("ActivatedRegistration")
+  riskSignals             RiskSignal[]
+  reviewMatches           ReviewMatch[]             @relation("ReviewMatchedUser")
+  reviewTargets           DuplicateReviewCase[]     @relation("ReviewTargetUser")
+  reviewRecommendations   ReviewRecommendation[]    @relation("ReviewRecommender")
+  reviewApprovals         ReviewApproval[]          @relation("ReviewApprover")
+  reviewEvents            AccountReviewEvent[]      @relation("ReviewEventActor")
+  webAuthnCredentials     AdminWebAuthnCredential[]
+  breakGlassActivations   BreakGlassActivation[]    @relation("BreakGlassActivator")
+  breakGlassReviews       BreakGlassActivation[]    @relation("BreakGlassReviewer")
+  adminTotpCredential     AdminTotpCredential?
+  pilotDmParticipations   PilotDmParticipant[]
+  pilotDmMessages         PilotDmMessage[]
+  pilotChatBlocksPlaced   PilotChatBlock[]          @relation("PilotChatBlocker")
+  pilotChatBlocksReceived PilotChatBlock[]          @relation("PilotChatBlocked")
+
+  @@index([status])
+}
+
+model UserPreference {
+  userId               String   @id @db.VarChar(32)
+  networkAnnouncements Boolean  @default(true)
+  clientUpdates        Boolean  @default(true)
+  operationsNotices    Boolean  @default(true)
+  communityDigest      Boolean  @default(false)
+  supportNotifications Boolean  @default(true)
+  profileDiscoverable  Boolean  @default(true)
+  showFlightStatistics Boolean  @default(true)
+  showFlightHistory    Boolean  @default(false)
+  createdAt            DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt            DateTime @updatedAt @db.Timestamptz(3)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Announcement {
+  id                String               @id @default(uuid()) @db.Uuid
+  slug              String               @unique @db.VarChar(120)
+  title             String               @db.VarChar(160)
+  excerpt           String               @db.VarChar(320)
+  category          AnnouncementCategory
+  status            PublicationStatus    @default(DRAFT)
+  authorLabel       String               @default("AVL Network Operations") @db.VarChar(80)
+  content           Json
+  featured          Boolean              @default(false)
+  createdById       String?              @db.VarChar(32)
+  updatedById       String?              @db.VarChar(32)
+  publishedAt       DateTime?            @db.Timestamptz(3)
+  archivedAt        DateTime?            @db.Timestamptz(3)
+  createdAt         DateTime             @default(now()) @db.Timestamptz(3)
+  updatedAt         DateTime             @updatedAt @db.Timestamptz(3)
+  sourceLocale      String               @default("en") @db.Char(2)
+  translations      Json                 @default("{}")
+  translationStatus String               @default("ORIGINAL") @db.VarChar(24)
+  revision          Int                  @default(1)
+
+  createdBy User?              @relation("AnnouncementCreator", fields: [createdById], references: [id], onDelete: SetNull)
+  updatedBy User?              @relation("AnnouncementUpdater", fields: [updatedById], references: [id], onDelete: SetNull)
+  reads     AnnouncementRead[]
+
+  @@index([status, publishedAt])
+  @@index([category, status, publishedAt])
+}
+
+model AnnouncementRead {
+  userId         String   @db.VarChar(32)
+  announcementId String   @db.Uuid
+  readAt         DateTime @default(now()) @db.Timestamptz(3)
+
+  user         User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  announcement Announcement @relation(fields: [announcementId], references: [id], onDelete: Cascade)
+
+  @@id([userId, announcementId])
+  @@index([announcementId, readAt])
+}
+
+model ClientRelease {
+  id                      String            @id @default(uuid()) @db.Uuid
+  version                 String            @unique @db.VarChar(32)
+  channel                 ReleaseChannel    @default(STABLE)
+  status                  PublicationStatus @default(DRAFT)
+  minimumSupportedVersion String            @db.VarChar(32)
+  platform                String            @default("windows") @db.VarChar(24)
+  architecture            String            @default("x64") @db.VarChar(16)
+  fileSizeMb              Int?
+  downloadUrl             String?           @db.VarChar(2048)
+  changelog               Json
+  requirements            Json
+  installationSteps       Json
+  createdById             String?           @db.VarChar(32)
+  updatedById             String?           @db.VarChar(32)
+  publishedAt             DateTime?         @db.Timestamptz(3)
+  archivedAt              DateTime?         @db.Timestamptz(3)
+  createdAt               DateTime          @default(now()) @db.Timestamptz(3)
+  updatedAt               DateTime          @updatedAt @db.Timestamptz(3)
+
+  createdBy User?                   @relation("ClientReleaseCreator", fields: [createdById], references: [id], onDelete: SetNull)
+  updatedBy User?                   @relation("ClientReleaseUpdater", fields: [updatedById], references: [id], onDelete: SetNull)
+  artifacts ClientReleaseArtifact[]
+
+  @@index([status, publishedAt])
+  @@index([channel, status, publishedAt])
+}
+
+model ClientReleaseArtifact {
+  id            String   @id @default(uuid()) @db.Uuid
+  releaseId     String   @db.Uuid
+  platform      String   @db.VarChar(24)
+  architecture  String   @db.VarChar(16)
+  packageType   String   @db.VarChar(32)
+  url           String   @db.VarChar(2048)
+  fileName      String   @db.VarChar(255)
+  sizeBytes     BigInt?
+  sha256        String?  @db.Char(64)
+  signatureUrl  String?  @db.VarChar(2048)
+  repositoryUrl String?  @db.VarChar(2048)
+  createdAt     DateTime @default(now()) @db.Timestamptz(3)
+
+  release ClientRelease @relation(fields: [releaseId], references: [id], onDelete: Cascade)
+
+  @@unique([releaseId, platform, architecture, packageType])
+  @@index([platform, architecture, packageType])
+  @@index([releaseId])
+}
+
+model FaqArticle {
+  id                String            @id @default(uuid()) @db.Uuid
+  slug              String            @unique @db.VarChar(120)
+  category          FaqCategory
+  question          String            @db.VarChar(240)
+  content           Json
+  keywords          String[]
+  sortOrder         Int               @default(0)
+  status            PublicationStatus @default(DRAFT)
+  createdById       String?           @db.VarChar(32)
+  updatedById       String?           @db.VarChar(32)
+  publishedAt       DateTime?         @db.Timestamptz(3)
+  archivedAt        DateTime?         @db.Timestamptz(3)
+  createdAt         DateTime          @default(now()) @db.Timestamptz(3)
+  updatedAt         DateTime          @updatedAt @db.Timestamptz(3)
+  sourceLocale      String            @default("en") @db.Char(2)
+  translations      Json              @default("{}")
+  translationStatus String            @default("ORIGINAL") @db.VarChar(24)
+  revision          Int               @default(1)
+
+  createdBy User? @relation("FaqCreator", fields: [createdById], references: [id], onDelete: SetNull)
+  updatedBy User? @relation("FaqUpdater", fields: [updatedById], references: [id], onDelete: SetNull)
+
+  @@index([status, sortOrder])
+  @@index([category, status, sortOrder])
+}
+
+model SupportTicket {
+  id                  String                @id @default(uuid()) @db.Uuid
+  reference           String                @unique @db.VarChar(32)
+  userId              String?               @db.VarChar(32)
+  requesterName       String                @db.VarChar(80)
+  requesterEmail      String                @db.VarChar(320)
+  type                SupportTicketType
+  category            FaqCategory?
+  area                String?               @db.VarChar(40)
+  severity            SupportTicketSeverity @default(NORMAL)
+  subject             String                @db.VarChar(160)
+  body                String                @db.VarChar(8000)
+  stepsToReproduce    String?               @db.VarChar(4000)
+  status              SupportTicketStatus   @default(OPEN)
+  internalNote        String?               @db.VarChar(4000)
+  createdAt           DateTime              @default(now()) @db.Timestamptz(3)
+  updatedAt           DateTime              @updatedAt @db.Timestamptz(3)
+  resolvedAt          DateTime?             @db.Timestamptz(3)
+  assignedToId        String?               @db.VarChar(32)
+  requesterLastReadAt DateTime?             @db.Timestamptz(3)
+  staffLastReadAt     DateTime?             @db.Timestamptz(3)
+  revision            Int                   @default(1)
+  firstResponseDueAt  DateTime?             @db.Timestamptz(3)
+  resolutionDueAt     DateTime?             @db.Timestamptz(3)
+  firstRespondedAt    DateTime?             @db.Timestamptz(3)
+  reopenedAt          DateTime?             @db.Timestamptz(3)
+  mergedIntoId        String?               @db.Uuid
+  retentionExpiresAt  DateTime?             @db.Timestamptz(3)
+  retentionHoldUntil  DateTime?             @db.Timestamptz(3)
+  retentionHoldReason String?               @db.VarChar(500)
+
+  user       User?              @relation(fields: [userId], references: [id], onDelete: SetNull)
+  assignedTo User?              @relation("TicketAssignee", fields: [assignedToId], references: [id], onDelete: SetNull)
+  messages   TicketMessage[]
+  tags       SupportTicketTag[]
+  events     TicketEvent[]
+
+  @@index([userId, createdAt])
+  @@index([status, createdAt])
+  @@index([requesterEmail, createdAt])
+  @@index([assignedToId, status, updatedAt])
+  @@index([status, severity, updatedAt])
+  @@index([retentionExpiresAt, status])
+}
+
+model TicketMessage {
+  id           String    @id @default(uuid()) @db.Uuid
+  ticketId     String    @db.Uuid
+  authorUserId String?   @db.VarChar(32)
+  body         String    @db.VarChar(8000)
+  internal     Boolean   @default(false)
+  createdAt    DateTime  @default(now()) @db.Timestamptz(3)
+  editedAt     DateTime? @db.Timestamptz(3)
+
+  ticket      SupportTicket      @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  author      User?              @relation(fields: [authorUserId], references: [id], onDelete: SetNull)
+  attachments TicketAttachment[]
+
+  @@index([ticketId, createdAt])
+}
+
+model TicketAttachment {
+  id                 String    @id @default(uuid()) @db.Uuid
+  messageId          String    @db.Uuid
+  objectKey          String    @unique @db.VarChar(240)
+  contentType        String    @db.VarChar(32)
+  byteLength         Int
+  width              Int?
+  height             Int?
+  createdAt          DateTime  @default(now()) @db.Timestamptz(3)
+  retentionExpiresAt DateTime? @db.Timestamptz(3)
+
+  message TicketMessage @relation(fields: [messageId], references: [id], onDelete: Cascade)
+
+  @@index([messageId])
+  @@index([retentionExpiresAt])
+}
+
+model TicketTag {
+  id        String   @id @default(uuid()) @db.Uuid
+  name      String   @unique @db.VarChar(40)
+  color     String   @db.VarChar(16)
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+
+  tickets SupportTicketTag[]
+}
+
+model SupportTicketTag {
+  ticketId   String   @db.Uuid
+  tagId      String   @db.Uuid
+  assignedAt DateTime @default(now()) @db.Timestamptz(3)
+
+  ticket SupportTicket @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  tag    TicketTag     @relation(fields: [tagId], references: [id], onDelete: Cascade)
+
+  @@id([ticketId, tagId])
+  @@index([tagId, ticketId])
+}
+
+model TicketEvent {
+  id          String          @id @default(uuid()) @db.Uuid
+  ticketId    String          @db.Uuid
+  actorUserId String?         @db.VarChar(32)
+  type        TicketEventType
+  snapshot    Json            @default("{}")
+  createdAt   DateTime        @default(now()) @db.Timestamptz(3)
+
+  ticket SupportTicket @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+
+  @@index([ticketId, createdAt])
+  @@index([type, createdAt])
+}
+
+model TicketMacro {
+  id          String   @id @default(uuid()) @db.Uuid
+  title       String   @unique @db.VarChar(80)
+  body        String   @db.VarChar(4000)
+  active      Boolean  @default(true)
+  createdById String?  @db.VarChar(32)
+  updatedById String?  @db.VarChar(32)
+  createdAt   DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt   DateTime @updatedAt @db.Timestamptz(3)
+
+  @@index([active, title])
+}
+
+model ManagedPage {
+  id                String            @id @default(uuid()) @db.Uuid
+  slug              String            @unique @db.VarChar(120)
+  title             String            @db.VarChar(160)
+  content           Json
+  sourceLocale      String            @default("en") @db.Char(2)
+  translations      Json              @default("{}")
+  translationStatus String            @default("ORIGINAL") @db.VarChar(24)
+  status            PublicationStatus @default(DRAFT)
+  revision          Int               @default(1)
+  createdById       String?           @db.VarChar(32)
+  updatedById       String?           @db.VarChar(32)
+  publishedAt       DateTime?         @db.Timestamptz(3)
+  archivedAt        DateTime?         @db.Timestamptz(3)
+  createdAt         DateTime          @default(now()) @db.Timestamptz(3)
+  updatedAt         DateTime          @updatedAt @db.Timestamptz(3)
+
+  @@index([status, updatedAt])
+}
+
+model ContentRevision {
+  id           String   @id @default(uuid()) @db.Uuid
+  resourceType String   @db.VarChar(24)
+  resourceId   String   @db.Uuid
+  revision     Int
+  action       String   @db.VarChar(40)
+  snapshot     Json
+  createdById  String?  @db.VarChar(32)
+  createdAt    DateTime @default(now()) @db.Timestamptz(3)
+
+  @@unique([resourceType, resourceId, revision])
+  @@index([resourceType, resourceId, createdAt])
+}
+
+model Notification {
+  id              String                 @id @default(uuid()) @db.Uuid
+  sourceType      NotificationSource
+  sourceId        String                 @db.Uuid
+  category        NotificationCategory
+  title           String                 @db.VarChar(160)
+  description     String                 @db.VarChar(320)
+  href            String                 @db.VarChar(2048)
+  publishedAt     DateTime               @default(now()) @db.Timestamptz(3)
+  archivedAt      DateTime?              @db.Timestamptz(3)
+  createdAt       DateTime               @default(now()) @db.Timestamptz(3)
+  updatedAt       DateTime               @updatedAt @db.Timestamptz(3)
+  recipientUserId String?                @db.VarChar(32)
+  channel         NotificationChannel    @default(IN_APP)
+  importance      NotificationImportance @default(NORMAL)
+  critical        Boolean                @default(false)
+  expiresAt       DateTime?              @db.Timestamptz(3)
+
+  reads     NotificationRead[]
+  recipient User?              @relation("NotificationRecipient", fields: [recipientUserId], references: [id], onDelete: Cascade)
+
+  @@index([sourceType, sourceId])
+  @@index([recipientUserId, archivedAt, publishedAt])
+  @@index([expiresAt, archivedAt])
+  @@index([archivedAt, publishedAt])
+  @@index([category, archivedAt, publishedAt])
+}
+
+model NotificationRead {
+  userId         String   @db.VarChar(32)
+  notificationId String   @db.Uuid
+  readAt         DateTime @default(now()) @db.Timestamptz(3)
+
+  user         User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  notification Notification @relation(fields: [notificationId], references: [id], onDelete: Cascade)
+
+  @@id([userId, notificationId])
+  @@index([notificationId, readAt])
+}
+
+model PilotProfile {
+  userId             String    @id @db.VarChar(32)
+  pilotNumber        Int       @unique @default(autoincrement())
+  realName           String    @db.VarChar(80)
+  displayName        String    @db.VarChar(40)
+  countryCode        String    @db.Char(2)
+  preferredSimulator Simulator
+  avatarUrl          String?   @db.VarChar(2048)
+  bio                String?   @db.VarChar(240)
+  simBriefIdentifier String?   @db.VarChar(64)
+  joinedAt           DateTime  @default(now()) @db.Timestamptz(3)
+  lastSeenAt         DateTime  @default(now()) @db.Timestamptz(3)
+  updatedAt          DateTime  @updatedAt @db.Timestamptz(3)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model PilotDmConversation {
+  id             String   @id @default(uuid()) @db.Uuid
+  participantKey String   @unique @db.VarChar(65)
+  lastMessageAt  DateTime @default(now()) @db.Timestamptz(3)
+  createdAt      DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt      DateTime @updatedAt @db.Timestamptz(3)
+
+  participants PilotDmParticipant[]
+  messages     PilotDmMessage[]
+
+  @@index([lastMessageAt, id])
+}
+
+model PilotDmParticipant {
+  conversationId String    @db.Uuid
+  userId         String    @db.VarChar(32)
+  pilotId        String    @db.VarChar(32)
+  displayName    String    @db.VarChar(40)
+  lastCallsign   String    @db.VarChar(10)
+  lastReadAt     DateTime? @db.Timestamptz(3)
+  joinedAt       DateTime  @default(now()) @db.Timestamptz(3)
+
+  conversation PilotDmConversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  user         User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([conversationId, userId])
+  @@index([userId, conversationId])
+}
+
+model PilotDmMessage {
+  id              String   @id @default(uuid()) @db.Uuid
+  conversationId  String   @db.Uuid
+  senderUserId    String   @db.VarChar(32)
+  clientMessageId String   @db.Uuid
+  senderCallsign  String   @db.VarChar(10)
+  text            String   @db.VarChar(1120)
+  createdAt       DateTime @default(now()) @db.Timestamptz(3)
+
+  conversation PilotDmConversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  sender       User                @relation(fields: [senderUserId], references: [id], onDelete: Cascade)
+
+  @@unique([senderUserId, clientMessageId])
+  @@index([conversationId, createdAt, id])
+  @@index([createdAt, id])
+}
+
+model PilotChatBlock {
+  blockerUserId String   @db.VarChar(32)
+  blockedUserId String   @db.VarChar(32)
+  createdAt     DateTime @default(now()) @db.Timestamptz(3)
+
+  blocker User @relation("PilotChatBlocker", fields: [blockerUserId], references: [id], onDelete: Cascade)
+  blocked User @relation("PilotChatBlocked", fields: [blockedUserId], references: [id], onDelete: Cascade)
+
+  @@id([blockerUserId, blockedUserId])
+  @@index([blockedUserId, blockerUserId])
+}
+
+model Session {
+  id                       String            @id @default(uuid()) @db.Uuid
+  userId                   String            @db.VarChar(32)
+  clientType               SessionClientType
+  refreshTokenHash         String            @unique @db.Char(64)
+  previousRefreshTokenHash String?           @unique @db.Char(64)
+  rememberMe               Boolean           @default(false)
+  expiresAt                DateTime          @db.Timestamptz(3)
+  lastRefreshedAt          DateTime          @default(now()) @db.Timestamptz(3)
+  revokedAt                DateTime?         @db.Timestamptz(3)
+  revokeReason             String?           @db.VarChar(80)
+  ipHash                   String?           @db.Char(64)
+  userAgent                String?           @db.VarChar(512)
+  createdAt                DateTime          @default(now()) @db.Timestamptz(3)
+  clientVersion            String?           @db.VarChar(32)
+  clientProduct            String            @default("AVLPILOT") @db.VarChar(16)
+  clientInstanceHash       String?           @db.Char(64)
+  proofKeyThumbprint       String?           @db.Char(43)
+
+  user          User                  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  auditLogs     AuditLog[]
+  refreshTokens SessionRefreshToken[]
+
+  @@index([userId, revokedAt, expiresAt])
+  @@index([expiresAt])
+}
+
+model SessionRefreshToken {
+  id        String             @id @default(uuid()) @db.Uuid
+  sessionId String             @db.Uuid
+  tokenHash String             @unique @db.Char(64)
+  status    RefreshTokenStatus @default(CURRENT)
+  createdAt DateTime           @default(now()) @db.Timestamptz(3)
+  usedAt    DateTime?          @db.Timestamptz(3)
+
+  session Session @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+
+  @@index([sessionId, status])
+}
+
+model Ban {
+  id              String    @id @default(uuid()) @db.Uuid
+  userId          String    @db.VarChar(32)
+  scope           BanScope
+  reasonCode      String    @db.VarChar(80)
+  startsAt        DateTime  @default(now()) @db.Timestamptz(3)
+  expiresAt       DateTime? @db.Timestamptz(3)
+  revokedAt       DateTime? @db.Timestamptz(3)
+  revokedByUserId String?   @db.VarChar(32)
+  createdAt       DateTime  @default(now()) @db.Timestamptz(3)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, scope, revokedAt, expiresAt])
+}
+
+model FlightPlan {
+  id                     String           @id @default(uuid()) @db.Uuid
+  reference              String?          @unique @db.VarChar(32)
+  userId                 String           @db.VarChar(32)
+  status                 FlightPlanStatus @default(DRAFT)
+  callsign               String           @db.VarChar(10)
+  flightNumber           String?          @db.VarChar(10)
+  aircraftIcao           String           @db.VarChar(4)
+  airlineIcao            String?          @db.VarChar(3)
+  registration           String?          @db.VarChar(12)
+  wakeCategory           String?          @db.Char(1)
+  flightRules            String           @db.Char(1)
+  typeOfFlight           String           @db.Char(1)
+  numberOfAircraft       Int?
+  equipmentCode          String?          @db.VarChar(32)
+  surveillanceCapability String?          @db.VarChar(32)
+  navigationCapabilities String?          @db.VarChar(128)
+  performanceCategory    String?          @db.VarChar(16)
+  dataLinkCapability     String?          @db.VarChar(64)
+  adsbCapability         String?          @db.VarChar(64)
+  selcal                 String?          @db.VarChar(8)
+  modeSAddress           String?          @db.VarChar(6)
+  pbnCode                String?          @db.VarChar(64)
+  departure              String           @db.Char(4)
+  destination            String           @db.Char(4)
+  alternate              String?          @db.Char(4)
+  secondaryAlternate     String?          @db.Char(4)
+  eobtUtc                String?          @db.Char(4)
+  estimatedEnrouteTime   String?          @db.Char(4)
+  fuelEndurance          String?          @db.Char(4)
+  personsOnBoard         Int?
+  cruiseAltitudeFt       Int?
+  cruiseSpeedKts         Int?
+  departureRunway        String?          @db.VarChar(8)
+  arrivalRunway          String?          @db.VarChar(8)
+  sid                    String?          @db.VarChar(16)
+  star                   String?          @db.VarChar(16)
+  approach               String?          @db.VarChar(16)
+  routeRemarks           String           @default("") @db.VarChar(500)
+  route                  String           @db.VarChar(700)
+  remarks                String           @default("") @db.VarChar(500)
+  advancedIcao           Json
+  voiceCapability        String           @db.VarChar(16)
+  preferredLanguage      String?          @db.VarChar(40)
+  simulator              String?          @db.VarChar(16)
+  modelMatchingStatus    String?          @db.VarChar(16)
+  networkRulesAccepted   Boolean
+  pilotClientEligibility String?          @db.VarChar(16)
+  filedAt                DateTime?        @db.Timestamptz(3)
+  cancelledAt            DateTime?        @db.Timestamptz(3)
+  completedAt            DateTime?        @db.Timestamptz(3)
+  departedAt             DateTime?        @db.Timestamptz(3)
+  arrivedAt              DateTime?        @db.Timestamptz(3)
+  divertedAt             DateTime?        @db.Timestamptz(3)
+  durationMinutes        Int?
+  distanceNm             Int?
+  createdAt              DateTime         @default(now()) @db.Timestamptz(3)
+  updatedAt              DateTime         @updatedAt @db.Timestamptz(3)
+
+  user                  User                   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  networkSessionRecords NetworkSessionRecord[]
+
+  @@index([userId, status, updatedAt])
+  @@index([status, filedAt])
+}
+
+model NetworkSessionRecord {
+  id                 String   @id @db.Uuid
+  userId             String   @db.VarChar(32)
+  flightPlanId       String   @db.Uuid
+  authSessionId      String?  @db.Uuid
+  callsign           String   @db.VarChar(10)
+  aircraftIcao       String   @db.VarChar(4)
+  simulator          String   @db.VarChar(32)
+  clientVersion      String   @db.VarChar(32)
+  clientInstanceHash String   @db.Char(64)
+  startedAt          DateTime @db.Timestamptz(3)
+  endedAt            DateTime @db.Timestamptz(3)
+  endReason          String   @db.VarChar(80)
+  durationSeconds    Int
+  distanceNm         Float    @default(0)
+  finalLatitude      Float?
+  finalLongitude     Float?
+  finalAltitudeFt    Float?
+  actualAircraftIcao String?  @db.VarChar(4)
+  aircraftTitle      String?  @db.VarChar(160)
+  airlineIcao        String?  @db.VarChar(3)
+  livery             String?  @db.VarChar(160)
+  lifecycleOutcome   String?  @db.VarChar(24)
+  createdAt          DateTime @default(now()) @db.Timestamptz(3)
+
+  user       User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  flightPlan FlightPlan @relation(fields: [flightPlanId], references: [id], onDelete: Restrict)
+
+  @@index([userId, endedAt])
+  @@index([flightPlanId, endedAt])
+}
+
+model ClientPolicy {
+  id             String   @id @db.VarChar(40)
+  minimumVersion String   @db.VarChar(32)
+  latestVersion  String   @db.VarChar(32)
+  downloadUrl    String?  @db.VarChar(2048)
+  message        String?  @db.VarChar(240)
+  updatedAt      DateTime @updatedAt @db.Timestamptz(3)
+}
+
+model EmailVerificationToken {
+  id         String    @id @default(uuid()) @db.Uuid
+  userId     String    @db.VarChar(32)
+  tokenHash  String    @unique @db.Char(64)
+  expiresAt  DateTime  @db.Timestamptz(3)
+  consumedAt DateTime? @db.Timestamptz(3)
+  createdAt  DateTime  @default(now()) @db.Timestamptz(3)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, consumedAt, expiresAt])
+  @@index([expiresAt])
+}
+
+model PasswordResetToken {
+  id         String    @id @default(uuid()) @db.Uuid
+  userId     String    @db.VarChar(32)
+  tokenHash  String    @unique @db.Char(64)
+  expiresAt  DateTime  @db.Timestamptz(3)
+  consumedAt DateTime? @db.Timestamptz(3)
+  createdAt  DateTime  @default(now()) @db.Timestamptz(3)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, consumedAt, expiresAt])
+  @@index([expiresAt])
+}
+
+model AuditLog {
+  id        BigInt       @id @default(autoincrement())
+  userId    String?      @db.VarChar(32)
+  sessionId String?      @db.Uuid
+  event     String       @db.VarChar(80)
+  outcome   AuditOutcome
+  ipHash    String?      @db.Char(64)
+  metadata  Json?
+  createdAt DateTime     @default(now()) @db.Timestamptz(3)
+
+  user    User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  session Session? @relation(fields: [sessionId], references: [id], onDelete: SetNull)
+
+  @@index([userId, createdAt])
+  @@index([event, createdAt])
+}
+
+model RateLimitBucket {
+  key         String   @id @db.Char(64)
+  scope       String   @db.VarChar(80)
+  count       Int      @default(0)
+  windowStart DateTime @db.Timestamptz(3)
+  expiresAt   DateTime @db.Timestamptz(3)
+  updatedAt   DateTime @updatedAt @db.Timestamptz(3)
+
+  @@index([expiresAt])
+}
+
+model RegistrationApplication {
+  id                 String                        @id @default(uuid()) @db.Uuid
+  email              String                        @unique @db.VarChar(320)
+  passwordHash       String?                       @db.VarChar(512)
+  realName           String                        @db.VarChar(80)
+  displayName        String                        @db.VarChar(40)
+  countryCode        String                        @db.Char(2)
+  preferredSimulator Simulator
+  rulesAcceptedAt    DateTime                      @db.Timestamptz(3)
+  status             RegistrationApplicationStatus @default(PENDING_VERIFICATION)
+  emailVerifiedAt    DateTime?                     @db.Timestamptz(3)
+  riskScore          Int                           @default(0)
+  riskPolicyVersion  String                        @default("2026-07-28.v1") @db.VarChar(40)
+  riskFamilies       RiskSignalFamily[]
+  activatedUserId    String?                       @unique @db.VarChar(32)
+  expiresAt          DateTime                      @db.Timestamptz(3)
+  resolvedAt         DateTime?                     @db.Timestamptz(3)
+  createdAt          DateTime                      @default(now()) @db.Timestamptz(3)
+  updatedAt          DateTime                      @updatedAt @db.Timestamptz(3)
+
+  activatedUser      User?                           @relation("ActivatedRegistration", fields: [activatedUserId], references: [id], onDelete: SetNull)
+  verificationTokens RegistrationVerificationToken[]
+  riskSignals        RiskSignal[]
+  reviewCase         DuplicateReviewCase?
+
+  @@index([status, expiresAt])
+  @@index([emailVerifiedAt, status])
+}
+
+model RegistrationVerificationToken {
+  id            String    @id @default(uuid()) @db.Uuid
+  applicationId String    @db.Uuid
+  tokenHash     String    @unique @db.Char(64)
+  expiresAt     DateTime  @db.Timestamptz(3)
+  consumedAt    DateTime? @db.Timestamptz(3)
+  createdAt     DateTime  @default(now()) @db.Timestamptz(3)
+
+  application RegistrationApplication @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+
+  @@index([applicationId, consumedAt, expiresAt])
+  @@index([expiresAt])
+}
+
+model RiskSignal {
+  id            String           @id @default(uuid()) @db.Uuid
+  applicationId String?          @db.Uuid
+  userId        String?          @db.VarChar(32)
+  type          RiskSignalType
+  family        RiskSignalFamily
+  digest        String           @db.Char(64)
+  keyVersion    String           @db.VarChar(24)
+  points        Int
+  confidence    Int
+  firstSeenAt   DateTime         @default(now()) @db.Timestamptz(3)
+  lastSeenAt    DateTime         @default(now()) @db.Timestamptz(3)
+  expiresAt     DateTime         @db.Timestamptz(3)
+  reviewHold    Boolean          @default(false)
+  createdAt     DateTime         @default(now()) @db.Timestamptz(3)
+
+  application RegistrationApplication? @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+  user        User?                    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  matches     ReviewMatch[]
+
+  @@index([type, digest, expiresAt])
+  @@index([applicationId, createdAt])
+  @@index([userId, type, expiresAt])
+  @@index([expiresAt, reviewHold])
+}
+
+model DuplicateReviewCase {
+  id            String             @id @default(uuid()) @db.Uuid
+  applicationId String             @unique @db.Uuid
+  status        ReviewCaseStatus   @default(OPEN)
+  revision      Int                @default(1)
+  riskScore     Int
+  riskFamilies  RiskSignalFamily[]
+  targetUserId  String?            @db.VarChar(32)
+  resolution    ReviewDecision?
+  openedAt      DateTime           @default(now()) @db.Timestamptz(3)
+  expiresAt     DateTime           @db.Timestamptz(3)
+  closedAt      DateTime?          @db.Timestamptz(3)
+  createdAt     DateTime           @default(now()) @db.Timestamptz(3)
+  updatedAt     DateTime           @updatedAt @db.Timestamptz(3)
+
+  application           RegistrationApplication @relation(fields: [applicationId], references: [id], onDelete: Restrict)
+  targetUser            User?                   @relation("ReviewTargetUser", fields: [targetUserId], references: [id], onDelete: SetNull)
+  matches               ReviewMatch[]
+  recommendations       ReviewRecommendation[]
+  approvals             ReviewApproval[]
+  events                AccountReviewEvent[]
+  breakGlassActivations BreakGlassActivation[]
+
+  @@index([status, openedAt])
+  @@index([targetUserId, status])
+}
+
+model ReviewMatch {
+  id            String           @id @default(uuid()) @db.Uuid
+  caseId        String           @db.Uuid
+  riskSignalId  String?          @db.Uuid
+  matchedUserId String?          @db.VarChar(32)
+  type          RiskSignalType
+  family        RiskSignalFamily
+  confidence    Int
+  summary       String           @db.VarChar(240)
+  observedFrom  DateTime         @db.Timestamptz(3)
+  observedTo    DateTime         @db.Timestamptz(3)
+  createdAt     DateTime         @default(now()) @db.Timestamptz(3)
+
+  case        DuplicateReviewCase @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  riskSignal  RiskSignal?         @relation(fields: [riskSignalId], references: [id], onDelete: SetNull)
+  matchedUser User?               @relation("ReviewMatchedUser", fields: [matchedUserId], references: [id], onDelete: SetNull)
+
+  @@index([caseId, family])
+  @@index([matchedUserId, createdAt])
+}
+
+model ReviewRecommendation {
+  id           String         @id @default(uuid()) @db.Uuid
+  caseId       String         @db.Uuid
+  revision     Int
+  decision     ReviewDecision
+  targetUserId String?        @db.VarChar(32)
+  reason       String         @db.VarChar(1000)
+  createdById  String         @db.VarChar(32)
+  createdAt    DateTime       @default(now()) @db.Timestamptz(3)
+
+  case      DuplicateReviewCase @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  createdBy User                @relation("ReviewRecommender", fields: [createdById], references: [id], onDelete: Restrict)
+
+  @@index([caseId, revision, createdAt])
+}
+
+model ReviewApproval {
+  id               String         @id @default(uuid()) @db.Uuid
+  caseId           String         @db.Uuid
+  revision         Int
+  decision         ReviewDecision
+  targetUserId     String?        @db.VarChar(32)
+  approvedById     String         @db.VarChar(32)
+  credentialId     String?        @db.VarChar(512)
+  totpCredentialId String?        @db.Uuid
+  challengeDigest  String         @unique @db.Char(64)
+  createdAt        DateTime       @default(now()) @db.Timestamptz(3)
+
+  case           DuplicateReviewCase      @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  approvedBy     User                     @relation("ReviewApprover", fields: [approvedById], references: [id], onDelete: Restrict)
+  credential     AdminWebAuthnCredential? @relation(fields: [credentialId], references: [id], onDelete: Restrict)
+  totpCredential AdminTotpCredential?     @relation(fields: [totpCredentialId], references: [id], onDelete: Restrict)
+
+  @@unique([caseId, revision, approvedById])
+  @@index([caseId, revision, decision, targetUserId])
+  @@index([totpCredentialId])
+}
+
+model AccountReviewEvent {
+  id           BigInt   @id @default(autoincrement())
+  caseId       String   @db.Uuid
+  revision     Int
+  actorUserId  String?  @db.VarChar(32)
+  event        String   @db.VarChar(80)
+  payload      Json?
+  previousHash String?  @db.Char(64)
+  eventHash    String   @unique @db.Char(64)
+  createdAt    DateTime @default(now()) @db.Timestamptz(3)
+
+  case  DuplicateReviewCase @relation(fields: [caseId], references: [id], onDelete: Restrict)
+  actor User?               @relation("ReviewEventActor", fields: [actorUserId], references: [id], onDelete: SetNull)
+
+  @@index([caseId, id])
+  @@index([createdAt])
+}
+
+model AdminWebAuthnCredential {
+  id         String    @id @db.VarChar(512)
+  userId     String    @db.VarChar(32)
+  publicKey  Bytes
+  counter    BigInt    @default(0)
+  transports String[]
+  deviceType String    @db.VarChar(32)
+  backedUp   Boolean   @default(false)
+  label      String    @db.VarChar(80)
+  createdAt  DateTime  @default(now()) @db.Timestamptz(3)
+  lastUsedAt DateTime? @db.Timestamptz(3)
+
+  user                  User                   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  approvals             ReviewApproval[]
+  breakGlassActivations BreakGlassActivation[]
+
+  @@index([userId, createdAt])
+}
+
+model AdminTotpCredential {
+  id               String    @id @default(uuid()) @db.Uuid
+  userId           String    @unique @db.VarChar(32)
+  label            String    @db.VarChar(80)
+  secretCiphertext Bytes?
+  secretNonce      Bytes?
+  secretAuthTag    Bytes?
+  secretKeyVersion String?   @db.VarChar(24)
+  lastUsedCounter  BigInt?
+  createdAt        DateTime  @default(now()) @db.Timestamptz(3)
+  updatedAt        DateTime  @updatedAt @db.Timestamptz(3)
+  enabledAt        DateTime? @db.Timestamptz(3)
+  disabledAt       DateTime? @db.Timestamptz(3)
+  lastUsedAt       DateTime? @db.Timestamptz(3)
+
+  user                  User                    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  recoveryCodes         AdminTotpRecoveryCode[]
+  approvals             ReviewApproval[]
+  breakGlassActivations BreakGlassActivation[]
+
+  @@index([enabledAt, disabledAt])
+}
+
+model AdminTotpRecoveryCode {
+  id           String    @id @default(uuid()) @db.Uuid
+  credentialId String    @db.Uuid
+  codeHash     String    @unique @db.Char(64)
+  createdAt    DateTime  @default(now()) @db.Timestamptz(3)
+  consumedAt   DateTime? @db.Timestamptz(3)
+
+  credential AdminTotpCredential @relation(fields: [credentialId], references: [id], onDelete: Cascade)
+
+  @@index([credentialId, consumedAt])
+}
+
+model BreakGlassActivation {
+  id               String           @id @default(uuid()) @db.Uuid
+  caseId           String           @db.Uuid
+  revision         Int
+  decision         ReviewDecision
+  targetUserId     String?          @db.VarChar(32)
+  activatedById    String           @db.VarChar(32)
+  credentialId     String?          @db.VarChar(512)
+  totpCredentialId String?          @db.Uuid
+  challengeDigest  String           @unique @db.Char(64)
+  status           BreakGlassStatus @default(PENDING_REVIEW)
+  activatedAt      DateTime         @default(now()) @db.Timestamptz(3)
+  reviewDueAt      DateTime         @db.Timestamptz(3)
+  reviewedById     String?          @db.VarChar(32)
+  reviewedAt       DateTime?        @db.Timestamptz(3)
+
+  case           DuplicateReviewCase      @relation(fields: [caseId], references: [id], onDelete: Restrict)
+  activatedBy    User                     @relation("BreakGlassActivator", fields: [activatedById], references: [id], onDelete: Restrict)
+  credential     AdminWebAuthnCredential? @relation(fields: [credentialId], references: [id], onDelete: Restrict)
+  totpCredential AdminTotpCredential?     @relation(fields: [totpCredentialId], references: [id], onDelete: Restrict)
+  reviewedBy     User?                    @relation("BreakGlassReviewer", fields: [reviewedById], references: [id], onDelete: Restrict)
+
+  @@index([status, reviewDueAt])
+  @@index([caseId, activatedAt])
+  @@index([totpCredentialId])
+}
+
+model RetentionHold {
+  id           String    @id @default(uuid()) @db.Uuid
+  resourceType String    @db.VarChar(40)
+  resourceId   String    @db.VarChar(64)
+  reason       String    @db.VarChar(500)
+  createdById  String    @db.VarChar(32)
+  startsAt     DateTime  @default(now()) @db.Timestamptz(3)
+  expiresAt    DateTime  @db.Timestamptz(3)
+  releasedAt   DateTime? @db.Timestamptz(3)
+  releasedById String?   @db.VarChar(32)
+  createdAt    DateTime  @default(now()) @db.Timestamptz(3)
+
+  @@index([resourceType, resourceId, releasedAt])
+  @@index([expiresAt, releasedAt])
+}
+
+model OperationalMetricRollup {
+  id             String   @id @default(uuid()) @db.Uuid
+  bucketStart    DateTime @db.Timestamptz(3)
+  service        String   @db.VarChar(32)
+  metric         String   @db.VarChar(80)
+  dimensionsHash String   @db.Char(64)
+  dimensions     Json     @default("{}")
+  sampleCount    Int
+  sum            Float
+  minimum        Float
+  maximum        Float
+  p95            Float?
+  expiresAt      DateTime @db.Timestamptz(3)
+  createdAt      DateTime @default(now()) @db.Timestamptz(3)
+
+  @@unique([bucketStart, service, metric, dimensionsHash])
+  @@index([service, metric, bucketStart])
+  @@index([expiresAt])
+}
+
+model DeploymentRecord {
+  id                String           @id @default(uuid()) @db.Uuid
+  service           String           @db.VarChar(32)
+  imageTag          String           @db.VarChar(160)
+  commitSha         String           @db.VarChar(64)
+  migrationChecksum String?          @db.VarChar(128)
+  status            DeploymentStatus
+  details           Json             @default("{}")
+  deployedBy        String?          @db.VarChar(80)
+  deployedAt        DateTime         @default(now()) @db.Timestamptz(3)
+
+  @@index([service, deployedAt])
+  @@index([status, deployedAt])
+}

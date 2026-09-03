@@ -1,0 +1,8 @@
+[Unit]
+Description=Update AVL Network DB-IP Country Lite database
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/home/ubuntu/avl-network/scripts/update-geoip.sh

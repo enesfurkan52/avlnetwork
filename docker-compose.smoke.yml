@@ -1,0 +1,13 @@
+secrets:
+  object_storage_access_key_id:
+    file: ${AVL_SMOKE_SECRETS_DIR:-/tmp/avl-professional-smoke-secrets}/object_storage_access_key_id
+  object_storage_secret_access_key:
+    file: ${AVL_SMOKE_SECRETS_DIR:-/tmp/avl-professional-smoke-secrets}/object_storage_secret_access_key
+
+services:
+  app:
+    environment:
+      MAIL_TRANSPORT: disabled
+      OBJECT_STORAGE_ENDPOINT: https://smoke.invalid
+      OBJECT_STORAGE_REGION: smoke-region
+      OBJECT_STORAGE_BUCKET: smoke-bucket

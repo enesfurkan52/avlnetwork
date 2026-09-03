@@ -1,0 +1,8 @@
+.next
+node_modules
+public/radar/sectors
+src/generated
+playwright-report
+test-results
+coverage
+package-lock.json
